@@ -88,6 +88,9 @@ abstract class ApiKeyInfoBuilder {
 
   DateTime? get revokedAt;
   set revokedAt(DateTime? revokedAt);
+
+  DateTime? get expiresAt;
+  set expiresAt(DateTime? expiresAt);
 }
 
 class _$$ApiKeyInfo extends $ApiKeyInfo {
@@ -109,6 +112,8 @@ class _$$ApiKeyInfo extends $ApiKeyInfo {
   final DateTime? lastUsedAt;
   @override
   final DateTime? revokedAt;
+  @override
+  final DateTime? expiresAt;
 
   factory _$$ApiKeyInfo([void Function($ApiKeyInfoBuilder)? updates]) =>
       ($ApiKeyInfoBuilder()..update(updates))._build();
@@ -122,7 +127,8 @@ class _$$ApiKeyInfo extends $ApiKeyInfo {
       required this.projectIds,
       required this.createdAt,
       this.lastUsedAt,
-      this.revokedAt})
+      this.revokedAt,
+      this.expiresAt})
       : super._();
   @override
   $ApiKeyInfo rebuild(void Function($ApiKeyInfoBuilder) updates) =>
@@ -143,7 +149,8 @@ class _$$ApiKeyInfo extends $ApiKeyInfo {
         projectIds == other.projectIds &&
         createdAt == other.createdAt &&
         lastUsedAt == other.lastUsedAt &&
-        revokedAt == other.revokedAt;
+        revokedAt == other.revokedAt &&
+        expiresAt == other.expiresAt;
   }
 
   @override
@@ -158,6 +165,7 @@ class _$$ApiKeyInfo extends $ApiKeyInfo {
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, lastUsedAt.hashCode);
     _$hash = $jc(_$hash, revokedAt.hashCode);
+    _$hash = $jc(_$hash, expiresAt.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -173,7 +181,8 @@ class _$$ApiKeyInfo extends $ApiKeyInfo {
           ..add('projectIds', projectIds)
           ..add('createdAt', createdAt)
           ..add('lastUsedAt', lastUsedAt)
-          ..add('revokedAt', revokedAt))
+          ..add('revokedAt', revokedAt)
+          ..add('expiresAt', expiresAt))
         .toString();
   }
 }
@@ -221,6 +230,10 @@ class $ApiKeyInfoBuilder
   DateTime? get revokedAt => _$this._revokedAt;
   set revokedAt(covariant DateTime? revokedAt) => _$this._revokedAt = revokedAt;
 
+  DateTime? _expiresAt;
+  DateTime? get expiresAt => _$this._expiresAt;
+  set expiresAt(covariant DateTime? expiresAt) => _$this._expiresAt = expiresAt;
+
   $ApiKeyInfoBuilder() {
     $ApiKeyInfo._defaults(this);
   }
@@ -237,6 +250,7 @@ class $ApiKeyInfoBuilder
       _createdAt = $v.createdAt;
       _lastUsedAt = $v.lastUsedAt;
       _revokedAt = $v.revokedAt;
+      _expiresAt = $v.expiresAt;
       _$v = null;
     }
     return this;
@@ -274,6 +288,7 @@ class $ApiKeyInfoBuilder
                 createdAt, r'$ApiKeyInfo', 'createdAt'),
             lastUsedAt: lastUsedAt,
             revokedAt: revokedAt,
+            expiresAt: expiresAt,
           );
     } catch (_) {
       late String _$failedField;

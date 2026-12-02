@@ -88,6 +88,8 @@ class _$CreateApiKey201Response extends CreateApiKey201Response {
   final DateTime? lastUsedAt;
   @override
   final DateTime? revokedAt;
+  @override
+  final DateTime? expiresAt;
 
   factory _$CreateApiKey201Response(
           [void Function(CreateApiKey201ResponseBuilder)? updates]) =>
@@ -104,7 +106,8 @@ class _$CreateApiKey201Response extends CreateApiKey201Response {
       required this.projectIds,
       required this.createdAt,
       this.lastUsedAt,
-      this.revokedAt})
+      this.revokedAt,
+      this.expiresAt})
       : super._();
   @override
   CreateApiKey201Response rebuild(
@@ -129,7 +132,8 @@ class _$CreateApiKey201Response extends CreateApiKey201Response {
         projectIds == other.projectIds &&
         createdAt == other.createdAt &&
         lastUsedAt == other.lastUsedAt &&
-        revokedAt == other.revokedAt;
+        revokedAt == other.revokedAt &&
+        expiresAt == other.expiresAt;
   }
 
   @override
@@ -146,6 +150,7 @@ class _$CreateApiKey201Response extends CreateApiKey201Response {
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, lastUsedAt.hashCode);
     _$hash = $jc(_$hash, revokedAt.hashCode);
+    _$hash = $jc(_$hash, expiresAt.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -163,7 +168,8 @@ class _$CreateApiKey201Response extends CreateApiKey201Response {
           ..add('projectIds', projectIds)
           ..add('createdAt', createdAt)
           ..add('lastUsedAt', lastUsedAt)
-          ..add('revokedAt', revokedAt))
+          ..add('revokedAt', revokedAt)
+          ..add('expiresAt', expiresAt))
         .toString();
   }
 }
@@ -221,6 +227,10 @@ class CreateApiKey201ResponseBuilder
   DateTime? get revokedAt => _$this._revokedAt;
   set revokedAt(covariant DateTime? revokedAt) => _$this._revokedAt = revokedAt;
 
+  DateTime? _expiresAt;
+  DateTime? get expiresAt => _$this._expiresAt;
+  set expiresAt(covariant DateTime? expiresAt) => _$this._expiresAt = expiresAt;
+
   CreateApiKey201ResponseBuilder() {
     CreateApiKey201Response._defaults(this);
   }
@@ -239,6 +249,7 @@ class CreateApiKey201ResponseBuilder
       _createdAt = $v.createdAt;
       _lastUsedAt = $v.lastUsedAt;
       _revokedAt = $v.revokedAt;
+      _expiresAt = $v.expiresAt;
       _$v = null;
     }
     return this;
@@ -280,6 +291,7 @@ class CreateApiKey201ResponseBuilder
                 createdAt, r'CreateApiKey201Response', 'createdAt'),
             lastUsedAt: lastUsedAt,
             revokedAt: revokedAt,
+            expiresAt: expiresAt,
           );
     } catch (_) {
       late String _$failedField;

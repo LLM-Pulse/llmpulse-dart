@@ -21,7 +21,8 @@ part 'create_api_key201_response.g.dart';
 /// * [projectIds] - The projects the key is limited to; empty for an account-wide key.
 /// * [createdAt] 
 /// * [lastUsedAt] - Updated at most once a minute.
-/// * [revokedAt] 
+/// * [revokedAt] - When the key was revoked; null for a key that was never revoked, including one that only expired.
+/// * [expiresAt] - When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does.
 /// * [token] - The secret to send as Bearer token. Shown only in this response.
 /// * [requestId] 
 @BuiltValue()
@@ -108,6 +109,13 @@ class _$CreateApiKey201ResponseSerializer implements PrimitiveSerializer<CreateA
       object.revokedAt,
       specifiedType: const FullType.nullable(DateTime),
     );
+    if (object.expiresAt != null) {
+      yield r'expires_at';
+      yield serializers.serialize(
+        object.expiresAt,
+        specifiedType: const FullType.nullable(DateTime),
+      );
+    }
     yield r'token';
     yield serializers.serialize(
       object.token,
@@ -208,6 +216,14 @@ class _$CreateApiKey201ResponseSerializer implements PrimitiveSerializer<CreateA
           ) as DateTime?;
           if (valueDes == null) continue;
           result.revokedAt = valueDes;
+          break;
+        case r'expires_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
+          result.expiresAt = valueDes;
           break;
         case r'token':
           final valueDes = serializers.deserialize(

@@ -20,6 +20,7 @@ part 'get_account200_response.g.dart';
 /// * [trackingFrequency] - How often prompts run (weekly, daily, monthly, ...)
 /// * [role] - Whether the key belongs to the account owner or a team member
 /// * [apiKeyProjectIds] - The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth
+/// * [apiKeyExpiresAt] - When the calling API key stops working; null for a key that never expires, and for OAuth
 /// * [subscription] 
 /// * [limits] 
 /// * [rateLimits] 
@@ -46,6 +47,10 @@ abstract class GetAccount200Response implements Built<GetAccount200Response, Get
   /// The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth
   @BuiltValueField(wireName: r'api_key_project_ids')
   BuiltList<int>? get apiKeyProjectIds;
+
+  /// When the calling API key stops working; null for a key that never expires, and for OAuth
+  @BuiltValueField(wireName: r'api_key_expires_at')
+  DateTime? get apiKeyExpiresAt;
 
   @BuiltValueField(wireName: r'subscription')
   GetAccount200ResponseSubscription? get subscription;
@@ -115,6 +120,13 @@ class _$GetAccount200ResponseSerializer implements PrimitiveSerializer<GetAccoun
       yield serializers.serialize(
         object.apiKeyProjectIds,
         specifiedType: const FullType.nullable(BuiltList, [FullType(int)]),
+      );
+    }
+    if (object.apiKeyExpiresAt != null) {
+      yield r'api_key_expires_at';
+      yield serializers.serialize(
+        object.apiKeyExpiresAt,
+        specifiedType: const FullType.nullable(DateTime),
       );
     }
     if (object.subscription != null) {
@@ -207,6 +219,14 @@ class _$GetAccount200ResponseSerializer implements PrimitiveSerializer<GetAccoun
           ) as BuiltList<int>?;
           if (valueDes == null) continue;
           result.apiKeyProjectIds.replace(valueDes);
+          break;
+        case r'api_key_expires_at':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
+          result.apiKeyExpiresAt = valueDes;
           break;
         case r'subscription':
           final valueDes = serializers.deserialize(
