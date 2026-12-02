@@ -15,7 +15,7 @@ part 'project_delete_response.g.dart';
 /// * [deleted] - Always true
 /// * [name] - The deleted project's name
 /// * [url] - The deleted project's website
-/// * [note] - What happens next; the deletion cannot be undone
+/// * [note] - What happens next; the project can be restored in the app for 14 days, then it is deleted for good
 /// * [requestId] 
 @BuiltValue()
 abstract class ProjectDeleteResponse implements Built<ProjectDeleteResponse, ProjectDeleteResponseBuilder> {
@@ -34,7 +34,7 @@ abstract class ProjectDeleteResponse implements Built<ProjectDeleteResponse, Pro
   @BuiltValueField(wireName: r'url')
   String? get url;
 
-  /// What happens next; the deletion cannot be undone
+  /// What happens next; the project can be restored in the app for 14 days, then it is deleted for good
   @BuiltValueField(wireName: r'note')
   String get note;
 
