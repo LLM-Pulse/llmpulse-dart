@@ -118,7 +118,7 @@ class _$PromptsCreateResponseSerializer implements PrimitiveSerializer<PromptsCr
       yield r'prompts_available';
       yield serializers.serialize(
         object.promptsAvailable,
-        specifiedType: const FullType(int),
+        specifiedType: const FullType.nullable(int),
       );
     }
     if (object.tracked != null) {

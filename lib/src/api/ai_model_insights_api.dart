@@ -34,6 +34,7 @@ class AIModelInsightsApi {
   /// * [granularity] 
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [promptType] - One prompt type or a comma-separated list: informational, navigational, commercial, transactional
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -55,6 +56,7 @@ class AIModelInsightsApi {
     String? granularity,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? promptType,
     String? brandKind,
@@ -93,6 +95,7 @@ class AIModelInsightsApi {
       if (granularity != null) r'granularity': encodeQueryParameter(_serializers, granularity, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (promptType != null) r'prompt_type': encodeQueryParameter(_serializers, promptType, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
@@ -150,6 +153,7 @@ class AIModelInsightsApi {
   /// * [granularity] 
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [promptType] - One prompt type or a comma-separated list: informational, navigational, commercial, transactional
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -173,6 +177,7 @@ class AIModelInsightsApi {
     String? granularity,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? promptType,
     String? brandKind,
@@ -213,6 +218,7 @@ class AIModelInsightsApi {
       if (granularity != null) r'granularity': encodeQueryParameter(_serializers, granularity, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (promptType != null) r'prompt_type': encodeQueryParameter(_serializers, promptType, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
@@ -272,6 +278,7 @@ class AIModelInsightsApi {
   /// * [granularity] 
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [promptType] - One prompt type or a comma-separated list: informational, navigational, commercial, transactional
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -294,6 +301,7 @@ class AIModelInsightsApi {
     String? granularity,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? promptType,
     String? brandKind,
@@ -333,6 +341,7 @@ class AIModelInsightsApi {
       if (granularity != null) r'granularity': encodeQueryParameter(_serializers, granularity, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (promptType != null) r'prompt_type': encodeQueryParameter(_serializers, promptType, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
@@ -391,6 +400,7 @@ class AIModelInsightsApi {
   /// * [model] - The model whose declines to read, whether or not it is enabled for the API key's user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model).
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [promptType] - One prompt type or a comma-separated list: informational, navigational, commercial, transactional
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -413,6 +423,7 @@ class AIModelInsightsApi {
     String? model,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? promptType,
     String? brandKind,
@@ -452,6 +463,7 @@ class AIModelInsightsApi {
       if (model != null) r'model': encodeQueryParameter(_serializers, model, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (promptType != null) r'prompt_type': encodeQueryParameter(_serializers, promptType, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),

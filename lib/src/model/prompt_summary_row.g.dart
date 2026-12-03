@@ -36,6 +36,14 @@ class _$PromptSummaryRow extends PromptSummaryRow {
   @override
   final String? languageCode;
   @override
+  final TrackingLocation? location;
+  @override
+  final int? locationId;
+  @override
+  final String? locationLabel;
+  @override
+  final String? locationKind;
+  @override
   final String? promptType;
   @override
   final String? brandKind;
@@ -75,6 +83,10 @@ class _$PromptSummaryRow extends PromptSummaryRow {
       this.appUrl,
       this.countryCode,
       this.languageCode,
+      this.location,
+      this.locationId,
+      this.locationLabel,
+      this.locationKind,
       this.promptType,
       this.brandKind,
       this.tags,
@@ -112,6 +124,10 @@ class _$PromptSummaryRow extends PromptSummaryRow {
         appUrl == other.appUrl &&
         countryCode == other.countryCode &&
         languageCode == other.languageCode &&
+        location == other.location &&
+        locationId == other.locationId &&
+        locationLabel == other.locationLabel &&
+        locationKind == other.locationKind &&
         promptType == other.promptType &&
         brandKind == other.brandKind &&
         tags == other.tags &&
@@ -141,6 +157,10 @@ class _$PromptSummaryRow extends PromptSummaryRow {
     _$hash = $jc(_$hash, appUrl.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
+    _$hash = $jc(_$hash, location.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
+    _$hash = $jc(_$hash, locationLabel.hashCode);
+    _$hash = $jc(_$hash, locationKind.hashCode);
     _$hash = $jc(_$hash, promptType.hashCode);
     _$hash = $jc(_$hash, brandKind.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
@@ -172,6 +192,10 @@ class _$PromptSummaryRow extends PromptSummaryRow {
           ..add('appUrl', appUrl)
           ..add('countryCode', countryCode)
           ..add('languageCode', languageCode)
+          ..add('location', location)
+          ..add('locationId', locationId)
+          ..add('locationLabel', locationLabel)
+          ..add('locationKind', locationKind)
           ..add('promptType', promptType)
           ..add('brandKind', brandKind)
           ..add('tags', tags)
@@ -247,6 +271,23 @@ class PromptSummaryRowBuilder
   String? get languageCode => _$this._languageCode;
   set languageCode(String? languageCode) => _$this._languageCode = languageCode;
 
+  TrackingLocation? _location;
+  TrackingLocation? get location => _$this._location;
+  set location(TrackingLocation? location) => _$this._location = location;
+
+  int? _locationId;
+  int? get locationId => _$this._locationId;
+  set locationId(int? locationId) => _$this._locationId = locationId;
+
+  String? _locationLabel;
+  String? get locationLabel => _$this._locationLabel;
+  set locationLabel(String? locationLabel) =>
+      _$this._locationLabel = locationLabel;
+
+  String? _locationKind;
+  String? get locationKind => _$this._locationKind;
+  set locationKind(String? locationKind) => _$this._locationKind = locationKind;
+
   String? _promptType;
   String? get promptType => _$this._promptType;
   set promptType(String? promptType) => _$this._promptType = promptType;
@@ -314,6 +355,10 @@ class PromptSummaryRowBuilder
       _appUrl = $v.appUrl;
       _countryCode = $v.countryCode;
       _languageCode = $v.languageCode;
+      _location = $v.location;
+      _locationId = $v.locationId;
+      _locationLabel = $v.locationLabel;
+      _locationKind = $v.locationKind;
       _promptType = $v.promptType;
       _brandKind = $v.brandKind;
       _tags = $v.tags?.toBuilder();
@@ -361,6 +406,10 @@ class PromptSummaryRowBuilder
             appUrl: appUrl,
             countryCode: countryCode,
             languageCode: languageCode,
+            location: location,
+            locationId: locationId,
+            locationLabel: locationLabel,
+            locationKind: locationKind,
             promptType: promptType,
             brandKind: brandKind,
             tags: _tags?.build(),

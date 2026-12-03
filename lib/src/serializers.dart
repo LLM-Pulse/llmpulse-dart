@@ -199,6 +199,10 @@ import 'package:llmpulse/src/model/fact_check_findings_response_data_inner.dart'
 import 'package:llmpulse/src/model/fact_check_findings_response_filters.dart';
 import 'package:llmpulse/src/model/fact_check_fix_window.dart';
 import 'package:llmpulse/src/model/fact_check_series_point.dart';
+import 'package:llmpulse/src/model/fact_check_sheet.dart';
+import 'package:llmpulse/src/model/fact_check_sheet_collection.dart';
+import 'package:llmpulse/src/model/fact_check_sheet_ref.dart';
+import 'package:llmpulse/src/model/fact_check_sheets_response.dart';
 import 'package:llmpulse/src/model/fact_check_summary_response.dart';
 import 'package:llmpulse/src/model/fact_check_summary_response_findings.dart';
 import 'package:llmpulse/src/model/fact_check_summary_response_first_check.dart';
@@ -252,6 +256,19 @@ import 'package:llmpulse/src/model/local_business.dart';
 import 'package:llmpulse/src/model/local_businesses_response.dart';
 import 'package:llmpulse/src/model/local_businesses_totals.dart';
 import 'package:llmpulse/src/model/locales_response.dart';
+import 'package:llmpulse/src/model/location_create_request.dart';
+import 'package:llmpulse/src/model/location_delete_response.dart';
+import 'package:llmpulse/src/model/location_lookup_response.dart';
+import 'package:llmpulse/src/model/location_metrics_by_model.dart';
+import 'package:llmpulse/src/model/location_metrics_item.dart';
+import 'package:llmpulse/src/model/location_metrics_kpi_highlight.dart';
+import 'package:llmpulse/src/model/location_metrics_kpis.dart';
+import 'package:llmpulse/src/model/location_metrics_leader.dart';
+import 'package:llmpulse/src/model/location_metrics_location.dart';
+import 'package:llmpulse/src/model/location_metrics_response.dart';
+import 'package:llmpulse/src/model/location_response.dart';
+import 'package:llmpulse/src/model/location_update_request.dart';
+import 'package:llmpulse/src/model/locations_list_response.dart';
 import 'package:llmpulse/src/model/mention_record.dart';
 import 'package:llmpulse/src/model/mentions_response.dart';
 import 'package:llmpulse/src/model/metrics_filters_echo.dart';
@@ -452,6 +469,9 @@ import 'package:llmpulse/src/model/timeseries_response.dart';
 import 'package:llmpulse/src/model/timeseries_series.dart';
 import 'package:llmpulse/src/model/top_sources_response.dart';
 import 'package:llmpulse/src/model/top_sources_response_data_inner.dart';
+import 'package:llmpulse/src/model/tracking_location.dart';
+import 'package:llmpulse/src/model/tracking_location_candidate.dart';
+import 'package:llmpulse/src/model/tracking_location_list_item.dart';
 import 'package:llmpulse/src/model/trustpilot_replies.dart';
 import 'package:llmpulse/src/model/update_annotation_request.dart';
 import 'package:llmpulse/src/model/update_collection_request.dart';
@@ -673,6 +693,10 @@ part 'serializers.g.dart';
   FactCheckFindingsResponseFilters,
   FactCheckFixWindow,
   FactCheckSeriesPoint,
+  FactCheckSheet,
+  FactCheckSheetCollection,
+  FactCheckSheetRef,
+  FactCheckSheetsResponse,
   FactCheckSummaryResponse,
   FactCheckSummaryResponseFindings,
   FactCheckSummaryResponseFirstCheck,
@@ -726,6 +750,19 @@ part 'serializers.g.dart';
   LocalBusinessesResponse,
   LocalBusinessesTotals,
   LocalesResponse,
+  LocationCreateRequest,
+  LocationDeleteResponse,
+  LocationLookupResponse,
+  LocationMetricsByModel,
+  LocationMetricsItem,
+  LocationMetricsKpiHighlight,
+  LocationMetricsKpis,
+  LocationMetricsLeader,
+  LocationMetricsLocation,
+  LocationMetricsResponse,
+  LocationResponse,
+  LocationUpdateRequest,
+  LocationsListResponse,
   MentionRecord,
   MentionsResponse,
   MetricsFiltersEcho,
@@ -926,6 +963,9 @@ part 'serializers.g.dart';
   TimeseriesSeries,
   TopSourcesResponse,
   TopSourcesResponseDataInner,
+  TrackingLocation,$TrackingLocation,
+  TrackingLocationCandidate,
+  TrackingLocationListItem,
   TrustpilotReplies,
   UpdateAnnotationRequest,
   UpdateCollectionRequest,
@@ -1165,6 +1205,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, AiModelRateCell>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LocationMetricsItem)]),
+        () => ListBuilder<LocationMetricsItem>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AiModelWeightedVisibilityRow)]),
         () => ListBuilder<AiModelWeightedVisibilityRow>(),
       )
@@ -1389,12 +1433,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<TimeseriesSeries>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckSheet)]),
+        () => ListBuilder<FactCheckSheet>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(OwnedMediaPlatformRollup)]),
         () => ListBuilder<OwnedMediaPlatformRollup>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(UrlListEntry)]),
         () => ListBuilder<UrlListEntry>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LocationMetricsByModel)]),
+        () => ListBuilder<LocationMetricsByModel>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType.nullable(JsonObject)]),
@@ -1509,6 +1561,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<WebAnalyticsQueryResponseColumnsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TrackingLocationCandidate)]),
+        () => ListBuilder<TrackingLocationCandidate>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(int)]),
         () => MapBuilder<String, int>(),
       )
@@ -1535,6 +1591,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PromptsCreateResponseDataInner)]),
         () => ListBuilder<PromptsCreateResponseDataInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TrackingLocationListItem)]),
+        () => ListBuilder<TrackingLocationListItem>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AiOverviewResultsResponseChartInner)]),
@@ -1637,6 +1697,7 @@ Serializers serializers = (_$serializers.toBuilder()
       ..add(SentimentBreakdownEnvelope.serializer)
       ..add(TeamInvitation.serializer)
       ..add(TimeseriesResponse.serializer)
+      ..add(TrackingLocation.serializer)
       ..add(UrlList.serializer)
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

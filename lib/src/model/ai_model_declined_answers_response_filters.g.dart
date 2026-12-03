@@ -13,6 +13,8 @@ class _$AiModelDeclinedAnswersResponseFilters
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final String? collectionId;
@@ -30,6 +32,7 @@ class _$AiModelDeclinedAnswersResponseFilters
   _$AiModelDeclinedAnswersResponseFilters._(
       {this.model,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.collectionId,
       this.promptType,
@@ -51,6 +54,7 @@ class _$AiModelDeclinedAnswersResponseFilters
     return other is AiModelDeclinedAnswersResponseFilters &&
         model == other.model &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         collectionId == other.collectionId &&
         promptType == other.promptType &&
@@ -62,6 +66,7 @@ class _$AiModelDeclinedAnswersResponseFilters
     var _$hash = 0;
     _$hash = $jc(_$hash, model.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, collectionId.hashCode);
     _$hash = $jc(_$hash, promptType.hashCode);
@@ -76,6 +81,7 @@ class _$AiModelDeclinedAnswersResponseFilters
             r'AiModelDeclinedAnswersResponseFilters')
           ..add('model', model)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('collectionId', collectionId)
           ..add('promptType', promptType)
@@ -97,6 +103,10 @@ class AiModelDeclinedAnswersResponseFiltersBuilder
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
 
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
@@ -123,6 +133,7 @@ class AiModelDeclinedAnswersResponseFiltersBuilder
     if ($v != null) {
       _model = $v.model;
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _collectionId = $v.collectionId;
       _promptType = $v.promptType;
@@ -151,6 +162,7 @@ class AiModelDeclinedAnswersResponseFiltersBuilder
         _$AiModelDeclinedAnswersResponseFilters._(
           model: model,
           countryCode: countryCode,
+          locationId: locationId,
           languageCode: languageCode,
           collectionId: collectionId,
           promptType: promptType,

@@ -185,6 +185,8 @@ class _$FactCheckFact extends FactCheckFact {
   @override
   final String status;
   @override
+  final String? period;
+  @override
   final FactCheckFactOriginEnum origin;
   @override
   final bool team;
@@ -205,6 +207,7 @@ class _$FactCheckFact extends FactCheckFact {
       required this.statement,
       required this.topic,
       required this.status,
+      this.period,
       required this.origin,
       required this.team,
       this.sourceUrl,
@@ -227,6 +230,7 @@ class _$FactCheckFact extends FactCheckFact {
         statement == other.statement &&
         topic == other.topic &&
         status == other.status &&
+        period == other.period &&
         origin == other.origin &&
         team == other.team &&
         sourceUrl == other.sourceUrl &&
@@ -242,6 +246,7 @@ class _$FactCheckFact extends FactCheckFact {
     _$hash = $jc(_$hash, statement.hashCode);
     _$hash = $jc(_$hash, topic.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, period.hashCode);
     _$hash = $jc(_$hash, origin.hashCode);
     _$hash = $jc(_$hash, team.hashCode);
     _$hash = $jc(_$hash, sourceUrl.hashCode);
@@ -259,6 +264,7 @@ class _$FactCheckFact extends FactCheckFact {
           ..add('statement', statement)
           ..add('topic', topic)
           ..add('status', status)
+          ..add('period', period)
           ..add('origin', origin)
           ..add('team', team)
           ..add('sourceUrl', sourceUrl)
@@ -288,6 +294,10 @@ class FactCheckFactBuilder
   String? _status;
   String? get status => _$this._status;
   set status(String? status) => _$this._status = status;
+
+  String? _period;
+  String? get period => _$this._period;
+  set period(String? period) => _$this._period = period;
 
   FactCheckFactOriginEnum? _origin;
   FactCheckFactOriginEnum? get origin => _$this._origin;
@@ -325,6 +335,7 @@ class FactCheckFactBuilder
       _statement = $v.statement;
       _topic = $v.topic;
       _status = $v.status;
+      _period = $v.period;
       _origin = $v.origin;
       _team = $v.team;
       _sourceUrl = $v.sourceUrl;
@@ -359,6 +370,7 @@ class FactCheckFactBuilder
               topic, r'FactCheckFact', 'topic'),
           status: BuiltValueNullFieldError.checkNotNull(
               status, r'FactCheckFact', 'status'),
+          period: period,
           origin: BuiltValueNullFieldError.checkNotNull(
               origin, r'FactCheckFact', 'origin'),
           team: BuiltValueNullFieldError.checkNotNull(

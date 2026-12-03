@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **model** | **String** |  | [optional] 
 **collectionId** | **String** |  | [optional] 
 **countryCode** | **String** |  | [optional] 
+**locationId** | **String** |  | [optional] 
 **languageCode** | **String** |  | [optional] 
 **prompt** | **int** |  | [optional] 
 **brandKind** | **String** |  | [optional] 

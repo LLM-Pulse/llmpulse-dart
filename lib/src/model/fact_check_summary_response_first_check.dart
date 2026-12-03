@@ -8,7 +8,7 @@ import 'package:built_value/serializer.dart';
 
 part 'fact_check_summary_response_first_check.g.dart';
 
-/// Answers checked so far out of every answer queued, project-wide
+/// Answers checked so far out of every answer queued, project-wide (the fact sheet's alone with fact_sheet_id)
 ///
 /// Properties:
 /// * [checked] 

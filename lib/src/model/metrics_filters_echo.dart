@@ -19,6 +19,7 @@ part 'metrics_filters_echo.g.dart';
 /// * [collectionIds] 
 /// * [domains] 
 /// * [countryCode] - Comma-separated country codes
+/// * [locationId] - The location_id parameter as sent (one id, none, or a comma-separated list)
 /// * [languageCode] - Comma-separated language codes
 /// * [prompt] - The prompt id filter
 /// * [promptType] - Comma-separated prompt types
@@ -53,6 +54,10 @@ abstract class MetricsFiltersEcho implements Built<MetricsFiltersEcho, MetricsFi
   /// Comma-separated country codes
   @BuiltValueField(wireName: r'country_code')
   String? get countryCode;
+
+  /// The location_id parameter as sent (one id, none, or a comma-separated list)
+  @BuiltValueField(wireName: r'location_id')
+  String? get locationId;
 
   /// Comma-separated language codes
   @BuiltValueField(wireName: r'language_code')
@@ -149,6 +154,13 @@ class _$MetricsFiltersEchoSerializer implements PrimitiveSerializer<MetricsFilte
       yield r'country_code';
       yield serializers.serialize(
         object.countryCode,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
         specifiedType: const FullType.nullable(String),
       );
     }
@@ -279,6 +291,14 @@ class _$MetricsFiltersEchoSerializer implements PrimitiveSerializer<MetricsFilte
           ) as String?;
           if (valueDes == null) continue;
           result.countryCode = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
           break;
         case r'language_code':
           final valueDes = serializers.deserialize(

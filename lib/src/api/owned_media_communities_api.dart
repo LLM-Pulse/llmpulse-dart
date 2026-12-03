@@ -116,6 +116,7 @@ class OwnedMediaCommunitiesApi {
   /// * [model] - Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
   /// * [range] - Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -136,6 +137,7 @@ class OwnedMediaCommunitiesApi {
     String? model,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? brandKind,
     int? range,
@@ -173,6 +175,7 @@ class OwnedMediaCommunitiesApi {
       if (model != null) r'model': encodeQueryParameter(_serializers, model, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
       if (range != null) r'range': encodeQueryParameter(_serializers, range, const FullType(int)),
@@ -234,6 +237,7 @@ class OwnedMediaCommunitiesApi {
   /// * [model] - Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
   /// * [range] - Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -260,6 +264,7 @@ class OwnedMediaCommunitiesApi {
     String? model,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? brandKind,
     int? range,
@@ -303,6 +308,7 @@ class OwnedMediaCommunitiesApi {
       if (model != null) r'model': encodeQueryParameter(_serializers, model, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
       if (range != null) r'range': encodeQueryParameter(_serializers, range, const FullType(int)),
@@ -364,6 +370,7 @@ class OwnedMediaCommunitiesApi {
   /// * [model] - Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
   /// * [range] - Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -389,6 +396,7 @@ class OwnedMediaCommunitiesApi {
     String? model,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? brandKind,
     int? range,
@@ -431,6 +439,7 @@ class OwnedMediaCommunitiesApi {
       if (model != null) r'model': encodeQueryParameter(_serializers, model, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
       if (range != null) r'range': encodeQueryParameter(_serializers, range, const FullType(int)),
@@ -497,6 +506,7 @@ class OwnedMediaCommunitiesApi {
   /// * [model] - Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
   /// * [collectionId] - One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
   /// * [countryCode] - One ISO country code or a comma-separated list (e.g. US,GB,DE)
+  /// * [locationId] - Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
   /// * [languageCode] - One ISO language code or a comma-separated list (e.g. en,es,de)
   /// * [brandKind] - Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
   /// * [range] - Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -527,6 +537,7 @@ class OwnedMediaCommunitiesApi {
     String? model,
     String? collectionId,
     String? countryCode,
+    String? locationId,
     String? languageCode,
     String? brandKind,
     int? range,
@@ -574,6 +585,7 @@ class OwnedMediaCommunitiesApi {
       if (model != null) r'model': encodeQueryParameter(_serializers, model, const FullType(String)),
       if (collectionId != null) r'collection_id': encodeQueryParameter(_serializers, collectionId, const FullType(String)),
       if (countryCode != null) r'country_code': encodeQueryParameter(_serializers, countryCode, const FullType(String)),
+      if (locationId != null) r'location_id': encodeQueryParameter(_serializers, locationId, const FullType(String)),
       if (languageCode != null) r'language_code': encodeQueryParameter(_serializers, languageCode, const FullType(String)),
       if (brandKind != null) r'brand_kind': encodeQueryParameter(_serializers, brandKind, const FullType(String)),
       if (range != null) r'range': encodeQueryParameter(_serializers, range, const FullType(int)),

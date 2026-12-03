@@ -22,6 +22,8 @@ class _$MetricsFiltersEcho extends MetricsFiltersEcho {
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final int? prompt;
@@ -48,6 +50,7 @@ class _$MetricsFiltersEcho extends MetricsFiltersEcho {
       this.collectionIds,
       this.domains,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.prompt,
       this.promptType,
@@ -76,6 +79,7 @@ class _$MetricsFiltersEcho extends MetricsFiltersEcho {
         collectionIds == other.collectionIds &&
         domains == other.domains &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         prompt == other.prompt &&
         promptType == other.promptType &&
@@ -95,6 +99,7 @@ class _$MetricsFiltersEcho extends MetricsFiltersEcho {
     _$hash = $jc(_$hash, collectionIds.hashCode);
     _$hash = $jc(_$hash, domains.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, prompt.hashCode);
     _$hash = $jc(_$hash, promptType.hashCode);
@@ -116,6 +121,7 @@ class _$MetricsFiltersEcho extends MetricsFiltersEcho {
           ..add('collectionIds', collectionIds)
           ..add('domains', domains)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('prompt', prompt)
           ..add('promptType', promptType)
@@ -160,6 +166,10 @@ class MetricsFiltersEchoBuilder
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
 
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
@@ -206,6 +216,7 @@ class MetricsFiltersEchoBuilder
       _collectionIds = $v.collectionIds?.toBuilder();
       _domains = $v.domains?.toBuilder();
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _prompt = $v.prompt;
       _promptType = $v.promptType;
@@ -243,6 +254,7 @@ class MetricsFiltersEchoBuilder
             collectionIds: _collectionIds?.build(),
             domains: _domains?.build(),
             countryCode: countryCode,
+            locationId: locationId,
             languageCode: languageCode,
             prompt: prompt,
             promptType: promptType,

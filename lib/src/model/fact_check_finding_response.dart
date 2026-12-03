@@ -7,6 +7,7 @@ import 'package:llmpulse/src/model/fact_check_finding_response_all_of_examples.d
 import 'package:llmpulse/src/model/fact_check_finding_response_all_of_fix_impact.dart';
 import 'package:llmpulse/src/model/fact_check_finding_response_all_of_pages.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:llmpulse/src/model/fact_check_sheet_ref.dart';
 import 'package:llmpulse/src/model/date.dart';
 import 'package:llmpulse/src/model/fact_check_finding_response_all_of_fact.dart';
 import 'package:llmpulse/src/model/fact_check_finding_response_all_of_models.dart';
@@ -28,6 +29,7 @@ part 'fact_check_finding_response.g.dart';
 /// * [status] 
 /// * [fixedAt] - When someone marked the source of the error fixed
 /// * [projectId] 
+/// * [factSheet] 
 /// * [from] 
 /// * [to] 
 /// * [explanation] - Why the claim is wrong
@@ -51,6 +53,9 @@ part 'fact_check_finding_response.g.dart';
 /// * [requestId] 
 @BuiltValue()
 abstract class FactCheckFindingResponse implements FactCheckFindingFields, Built<FactCheckFindingResponse, FactCheckFindingResponseBuilder> {
+  @BuiltValueField(wireName: r'fact_sheet')
+  FactCheckSheetRef? get factSheet;
+
   @BuiltValueField(wireName: r'last_seen_at')
   DateTime? get lastSeenAt;
 
@@ -152,6 +157,13 @@ class _$FactCheckFindingResponseSerializer implements PrimitiveSerializer<FactCh
     FactCheckFindingResponse object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.factSheet != null) {
+      yield r'fact_sheet';
+      yield serializers.serialize(
+        object.factSheet,
+        specifiedType: const FullType.nullable(FactCheckSheetRef),
+      );
+    }
     if (object.lastSeenAt != null) {
       yield r'last_seen_at';
       yield serializers.serialize(
@@ -354,6 +366,14 @@ class _$FactCheckFindingResponseSerializer implements PrimitiveSerializer<FactCh
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'fact_sheet':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(FactCheckSheetRef),
+          ) as FactCheckSheetRef?;
+          if (valueDes == null) continue;
+          result.factSheet.replace(valueDes);
+          break;
         case r'last_seen_at':
           final valueDes = serializers.deserialize(
             value,

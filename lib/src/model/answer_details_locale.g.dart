@@ -11,12 +11,15 @@ class _$AnswerDetailsLocale extends AnswerDetailsLocale {
   final String? countryCode;
   @override
   final String? languageCode;
+  @override
+  final TrackingLocation? location;
 
   factory _$AnswerDetailsLocale(
           [void Function(AnswerDetailsLocaleBuilder)? updates]) =>
       (AnswerDetailsLocaleBuilder()..update(updates))._build();
 
-  _$AnswerDetailsLocale._({this.countryCode, this.languageCode}) : super._();
+  _$AnswerDetailsLocale._({this.countryCode, this.languageCode, this.location})
+      : super._();
   @override
   AnswerDetailsLocale rebuild(
           void Function(AnswerDetailsLocaleBuilder) updates) =>
@@ -31,7 +34,8 @@ class _$AnswerDetailsLocale extends AnswerDetailsLocale {
     if (identical(other, this)) return true;
     return other is AnswerDetailsLocale &&
         countryCode == other.countryCode &&
-        languageCode == other.languageCode;
+        languageCode == other.languageCode &&
+        location == other.location;
   }
 
   @override
@@ -39,6 +43,7 @@ class _$AnswerDetailsLocale extends AnswerDetailsLocale {
     var _$hash = 0;
     _$hash = $jc(_$hash, countryCode.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
+    _$hash = $jc(_$hash, location.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -47,7 +52,8 @@ class _$AnswerDetailsLocale extends AnswerDetailsLocale {
   String toString() {
     return (newBuiltValueToStringHelper(r'AnswerDetailsLocale')
           ..add('countryCode', countryCode)
-          ..add('languageCode', languageCode))
+          ..add('languageCode', languageCode)
+          ..add('location', location))
         .toString();
   }
 }
@@ -64,6 +70,10 @@ class AnswerDetailsLocaleBuilder
   String? get languageCode => _$this._languageCode;
   set languageCode(String? languageCode) => _$this._languageCode = languageCode;
 
+  TrackingLocation? _location;
+  TrackingLocation? get location => _$this._location;
+  set location(TrackingLocation? location) => _$this._location = location;
+
   AnswerDetailsLocaleBuilder() {
     AnswerDetailsLocale._defaults(this);
   }
@@ -73,6 +83,7 @@ class AnswerDetailsLocaleBuilder
     if ($v != null) {
       _countryCode = $v.countryCode;
       _languageCode = $v.languageCode;
+      _location = $v.location;
       _$v = null;
     }
     return this;
@@ -96,6 +107,7 @@ class AnswerDetailsLocaleBuilder
         _$AnswerDetailsLocale._(
           countryCode: countryCode,
           languageCode: languageCode,
+          location: location,
         );
     replace(_$result);
     return _$result;

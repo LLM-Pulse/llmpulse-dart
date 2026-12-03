@@ -19,6 +19,7 @@ part 'citation_intelligence_filters_echo.g.dart';
 /// * [prompt] - The prompt id filter
 /// * [brandKind] 
 /// * [countryCode] 
+/// * [locationId] 
 /// * [languageCode] 
 /// * [from] - As given
 /// * [to] - As given
@@ -52,6 +53,9 @@ abstract class CitationIntelligenceFiltersEcho implements Built<CitationIntellig
 
   @BuiltValueField(wireName: r'country_code')
   String? get countryCode;
+
+  @BuiltValueField(wireName: r'location_id')
+  String? get locationId;
 
   @BuiltValueField(wireName: r'language_code')
   String? get languageCode;
@@ -149,6 +153,13 @@ class _$CitationIntelligenceFiltersEchoSerializer implements PrimitiveSerializer
       yield r'country_code';
       yield serializers.serialize(
         object.countryCode,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
         specifiedType: const FullType(String),
       );
     }
@@ -286,6 +297,14 @@ class _$CitationIntelligenceFiltersEchoSerializer implements PrimitiveSerializer
           ) as String?;
           if (valueDes == null) continue;
           result.countryCode = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
           break;
         case r'language_code':
           final valueDes = serializers.deserialize(

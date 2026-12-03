@@ -12,6 +12,8 @@ class _$FactCheckSummaryResponse extends FactCheckSummaryResponse {
   @override
   final bool enabled;
   @override
+  final FactCheckSheetRef? factSheet;
+  @override
   final Date from;
   @override
   final Date to;
@@ -55,6 +57,7 @@ class _$FactCheckSummaryResponse extends FactCheckSummaryResponse {
   _$FactCheckSummaryResponse._(
       {required this.projectId,
       required this.enabled,
+      this.factSheet,
       required this.from,
       required this.to,
       this.model,
@@ -89,6 +92,7 @@ class _$FactCheckSummaryResponse extends FactCheckSummaryResponse {
     return other is FactCheckSummaryResponse &&
         projectId == other.projectId &&
         enabled == other.enabled &&
+        factSheet == other.factSheet &&
         from == other.from &&
         to == other.to &&
         model == other.model &&
@@ -114,6 +118,7 @@ class _$FactCheckSummaryResponse extends FactCheckSummaryResponse {
     var _$hash = 0;
     _$hash = $jc(_$hash, projectId.hashCode);
     _$hash = $jc(_$hash, enabled.hashCode);
+    _$hash = $jc(_$hash, factSheet.hashCode);
     _$hash = $jc(_$hash, from.hashCode);
     _$hash = $jc(_$hash, to.hashCode);
     _$hash = $jc(_$hash, model.hashCode);
@@ -141,6 +146,7 @@ class _$FactCheckSummaryResponse extends FactCheckSummaryResponse {
     return (newBuiltValueToStringHelper(r'FactCheckSummaryResponse')
           ..add('projectId', projectId)
           ..add('enabled', enabled)
+          ..add('factSheet', factSheet)
           ..add('from', from)
           ..add('to', to)
           ..add('model', model)
@@ -175,6 +181,12 @@ class FactCheckSummaryResponseBuilder
   bool? _enabled;
   bool? get enabled => _$this._enabled;
   set enabled(bool? enabled) => _$this._enabled = enabled;
+
+  FactCheckSheetRefBuilder? _factSheet;
+  FactCheckSheetRefBuilder get factSheet =>
+      _$this._factSheet ??= FactCheckSheetRefBuilder();
+  set factSheet(FactCheckSheetRefBuilder? factSheet) =>
+      _$this._factSheet = factSheet;
 
   Date? _from;
   Date? get from => _$this._from;
@@ -270,6 +282,7 @@ class FactCheckSummaryResponseBuilder
     if ($v != null) {
       _projectId = $v.projectId;
       _enabled = $v.enabled;
+      _factSheet = $v.factSheet?.toBuilder();
       _from = $v.from;
       _to = $v.to;
       _model = $v.model;
@@ -315,6 +328,7 @@ class FactCheckSummaryResponseBuilder
                 projectId, r'FactCheckSummaryResponse', 'projectId'),
             enabled: BuiltValueNullFieldError.checkNotNull(
                 enabled, r'FactCheckSummaryResponse', 'enabled'),
+            factSheet: _factSheet?.build(),
             from: BuiltValueNullFieldError.checkNotNull(
                 from, r'FactCheckSummaryResponse', 'from'),
             to: BuiltValueNullFieldError.checkNotNull(
@@ -340,6 +354,9 @@ class FactCheckSummaryResponseBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'factSheet';
+        _factSheet?.build();
+
         _$failedField = 'firstCheck';
         _firstCheck?.build();
 

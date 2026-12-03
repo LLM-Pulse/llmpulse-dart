@@ -16,6 +16,8 @@ class _$AiModelInsightsFiltersEcho extends AiModelInsightsFiltersEcho {
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final String? collectionId;
@@ -35,6 +37,7 @@ class _$AiModelInsightsFiltersEcho extends AiModelInsightsFiltersEcho {
       this.to,
       this.granularity,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.collectionId,
       this.promptType,
@@ -58,6 +61,7 @@ class _$AiModelInsightsFiltersEcho extends AiModelInsightsFiltersEcho {
         to == other.to &&
         granularity == other.granularity &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         collectionId == other.collectionId &&
         promptType == other.promptType &&
@@ -72,6 +76,7 @@ class _$AiModelInsightsFiltersEcho extends AiModelInsightsFiltersEcho {
     _$hash = $jc(_$hash, to.hashCode);
     _$hash = $jc(_$hash, granularity.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, collectionId.hashCode);
     _$hash = $jc(_$hash, promptType.hashCode);
@@ -88,6 +93,7 @@ class _$AiModelInsightsFiltersEcho extends AiModelInsightsFiltersEcho {
           ..add('to', to)
           ..add('granularity', granularity)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('collectionId', collectionId)
           ..add('promptType', promptType)
@@ -117,6 +123,10 @@ class AiModelInsightsFiltersEchoBuilder
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
 
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
@@ -151,6 +161,7 @@ class AiModelInsightsFiltersEchoBuilder
       _to = $v.to;
       _granularity = $v.granularity;
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _collectionId = $v.collectionId;
       _promptType = $v.promptType;
@@ -183,6 +194,7 @@ class AiModelInsightsFiltersEchoBuilder
             to: to,
             granularity: granularity,
             countryCode: countryCode,
+            locationId: locationId,
             languageCode: languageCode,
             collectionId: collectionId,
             promptType: promptType,

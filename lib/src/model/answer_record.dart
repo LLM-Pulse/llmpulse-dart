@@ -15,6 +15,9 @@ part 'answer_record.g.dart';
 /// * [id] 
 /// * [promptId] 
 /// * [promptText] 
+/// * [locationId] - Saved tracking location ID of this answer's prompt, or null for country-level prompts
+/// * [locationLabel] - Saved tracking location label of this answer's prompt, or null for country-level prompts
+/// * [locationKind] - Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
 /// * [model] 
 /// * [executedAt] 
 /// * [durationMs] - Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place
@@ -37,6 +40,18 @@ abstract class AnswerRecord implements Built<AnswerRecord, AnswerRecordBuilder> 
 
   @BuiltValueField(wireName: r'prompt_text')
   String get promptText;
+
+  /// Saved tracking location ID of this answer's prompt, or null for country-level prompts
+  @BuiltValueField(wireName: r'location_id')
+  int? get locationId;
+
+  /// Saved tracking location label of this answer's prompt, or null for country-level prompts
+  @BuiltValueField(wireName: r'location_label')
+  String? get locationLabel;
+
+  /// Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
+  @BuiltValueField(wireName: r'location_kind')
+  String? get locationKind;
 
   @BuiltValueField(wireName: r'model')
   AnswerRecordModelEnum get model;
@@ -124,6 +139,27 @@ class _$AnswerRecordSerializer implements PrimitiveSerializer<AnswerRecord> {
       object.promptText,
       specifiedType: const FullType(String),
     );
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.locationLabel != null) {
+      yield r'location_label';
+      yield serializers.serialize(
+        object.locationLabel,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.locationKind != null) {
+      yield r'location_kind';
+      yield serializers.serialize(
+        object.locationKind,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'model';
     yield serializers.serialize(
       object.model,
@@ -237,6 +273,30 @@ class _$AnswerRecordSerializer implements PrimitiveSerializer<AnswerRecord> {
             specifiedType: const FullType(String),
           ) as String;
           result.promptText = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
+          break;
+        case r'location_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationLabel = valueDes;
+          break;
+        case r'location_kind':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationKind = valueDes;
           break;
         case r'model':
           final valueDes = serializers.deserialize(

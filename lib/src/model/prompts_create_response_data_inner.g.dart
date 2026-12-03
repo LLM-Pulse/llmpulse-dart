@@ -74,13 +74,16 @@ class _$PromptsCreateResponseDataInner extends PromptsCreateResponseDataInner {
   @override
   final String? rawInput;
   @override
+  final int? locationId;
+  @override
   final PromptsCreateResponseDataInnerStatusEnum? status;
 
   factory _$PromptsCreateResponseDataInner(
           [void Function(PromptsCreateResponseDataInnerBuilder)? updates]) =>
       (PromptsCreateResponseDataInnerBuilder()..update(updates))._build();
 
-  _$PromptsCreateResponseDataInner._({this.id, this.rawInput, this.status})
+  _$PromptsCreateResponseDataInner._(
+      {this.id, this.rawInput, this.locationId, this.status})
       : super._();
   @override
   PromptsCreateResponseDataInner rebuild(
@@ -97,6 +100,7 @@ class _$PromptsCreateResponseDataInner extends PromptsCreateResponseDataInner {
     return other is PromptsCreateResponseDataInner &&
         id == other.id &&
         rawInput == other.rawInput &&
+        locationId == other.locationId &&
         status == other.status;
   }
 
@@ -105,6 +109,7 @@ class _$PromptsCreateResponseDataInner extends PromptsCreateResponseDataInner {
     var _$hash = 0;
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, rawInput.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -115,6 +120,7 @@ class _$PromptsCreateResponseDataInner extends PromptsCreateResponseDataInner {
     return (newBuiltValueToStringHelper(r'PromptsCreateResponseDataInner')
           ..add('id', id)
           ..add('rawInput', rawInput)
+          ..add('locationId', locationId)
           ..add('status', status))
         .toString();
   }
@@ -134,6 +140,10 @@ class PromptsCreateResponseDataInnerBuilder
   String? get rawInput => _$this._rawInput;
   set rawInput(String? rawInput) => _$this._rawInput = rawInput;
 
+  int? _locationId;
+  int? get locationId => _$this._locationId;
+  set locationId(int? locationId) => _$this._locationId = locationId;
+
   PromptsCreateResponseDataInnerStatusEnum? _status;
   PromptsCreateResponseDataInnerStatusEnum? get status => _$this._status;
   set status(PromptsCreateResponseDataInnerStatusEnum? status) =>
@@ -148,6 +158,7 @@ class PromptsCreateResponseDataInnerBuilder
     if ($v != null) {
       _id = $v.id;
       _rawInput = $v.rawInput;
+      _locationId = $v.locationId;
       _status = $v.status;
       _$v = null;
     }
@@ -172,6 +183,7 @@ class PromptsCreateResponseDataInnerBuilder
         _$PromptsCreateResponseDataInner._(
           id: id,
           rawInput: rawInput,
+          locationId: locationId,
           status: status,
         );
     replace(_$result);

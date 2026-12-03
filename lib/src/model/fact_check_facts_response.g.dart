@@ -12,6 +12,8 @@ class _$FactCheckFactsResponse extends FactCheckFactsResponse {
   @override
   final bool enabled;
   @override
+  final FactCheckSheetRef? factSheet;
+  @override
   final FactCheckFactsResponseFilters? filters;
   @override
   final int? maxFacts;
@@ -33,6 +35,7 @@ class _$FactCheckFactsResponse extends FactCheckFactsResponse {
   _$FactCheckFactsResponse._(
       {required this.projectId,
       required this.enabled,
+      this.factSheet,
       this.filters,
       this.maxFacts,
       this.factsStatus,
@@ -56,6 +59,7 @@ class _$FactCheckFactsResponse extends FactCheckFactsResponse {
     return other is FactCheckFactsResponse &&
         projectId == other.projectId &&
         enabled == other.enabled &&
+        factSheet == other.factSheet &&
         filters == other.filters &&
         maxFacts == other.maxFacts &&
         factsStatus == other.factsStatus &&
@@ -70,6 +74,7 @@ class _$FactCheckFactsResponse extends FactCheckFactsResponse {
     var _$hash = 0;
     _$hash = $jc(_$hash, projectId.hashCode);
     _$hash = $jc(_$hash, enabled.hashCode);
+    _$hash = $jc(_$hash, factSheet.hashCode);
     _$hash = $jc(_$hash, filters.hashCode);
     _$hash = $jc(_$hash, maxFacts.hashCode);
     _$hash = $jc(_$hash, factsStatus.hashCode);
@@ -86,6 +91,7 @@ class _$FactCheckFactsResponse extends FactCheckFactsResponse {
     return (newBuiltValueToStringHelper(r'FactCheckFactsResponse')
           ..add('projectId', projectId)
           ..add('enabled', enabled)
+          ..add('factSheet', factSheet)
           ..add('filters', filters)
           ..add('maxFacts', maxFacts)
           ..add('factsStatus', factsStatus)
@@ -108,6 +114,12 @@ class FactCheckFactsResponseBuilder
   bool? _enabled;
   bool? get enabled => _$this._enabled;
   set enabled(bool? enabled) => _$this._enabled = enabled;
+
+  FactCheckSheetRefBuilder? _factSheet;
+  FactCheckSheetRefBuilder get factSheet =>
+      _$this._factSheet ??= FactCheckSheetRefBuilder();
+  set factSheet(FactCheckSheetRefBuilder? factSheet) =>
+      _$this._factSheet = factSheet;
 
   FactCheckFactsResponseFiltersBuilder? _filters;
   FactCheckFactsResponseFiltersBuilder get filters =>
@@ -150,6 +162,7 @@ class FactCheckFactsResponseBuilder
     if ($v != null) {
       _projectId = $v.projectId;
       _enabled = $v.enabled;
+      _factSheet = $v.factSheet?.toBuilder();
       _filters = $v.filters?.toBuilder();
       _maxFacts = $v.maxFacts;
       _factsStatus = $v.factsStatus;
@@ -184,6 +197,7 @@ class FactCheckFactsResponseBuilder
                 projectId, r'FactCheckFactsResponse', 'projectId'),
             enabled: BuiltValueNullFieldError.checkNotNull(
                 enabled, r'FactCheckFactsResponse', 'enabled'),
+            factSheet: _factSheet?.build(),
             filters: _filters?.build(),
             maxFacts: maxFacts,
             factsStatus: factsStatus,
@@ -196,6 +210,8 @@ class FactCheckFactsResponseBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'factSheet';
+        _factSheet?.build();
         _$failedField = 'filters';
         _filters?.build();
 

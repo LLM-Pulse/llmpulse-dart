@@ -14,6 +14,8 @@ class _$UrlListFilters extends UrlListFilters {
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final int? prompt;
@@ -31,6 +33,7 @@ class _$UrlListFilters extends UrlListFilters {
       {this.model,
       this.collectionId,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.prompt,
       this.brandKind,
@@ -51,6 +54,7 @@ class _$UrlListFilters extends UrlListFilters {
         model == other.model &&
         collectionId == other.collectionId &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         prompt == other.prompt &&
         brandKind == other.brandKind &&
@@ -64,6 +68,7 @@ class _$UrlListFilters extends UrlListFilters {
     _$hash = $jc(_$hash, model.hashCode);
     _$hash = $jc(_$hash, collectionId.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, prompt.hashCode);
     _$hash = $jc(_$hash, brandKind.hashCode);
@@ -79,6 +84,7 @@ class _$UrlListFilters extends UrlListFilters {
           ..add('model', model)
           ..add('collectionId', collectionId)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('prompt', prompt)
           ..add('brandKind', brandKind)
@@ -103,6 +109,10 @@ class UrlListFiltersBuilder
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
 
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
@@ -134,6 +144,7 @@ class UrlListFiltersBuilder
       _model = $v.model;
       _collectionId = $v.collectionId;
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _prompt = $v.prompt;
       _brandKind = $v.brandKind;
@@ -163,6 +174,7 @@ class UrlListFiltersBuilder
           model: model,
           collectionId: collectionId,
           countryCode: countryCode,
+          locationId: locationId,
           languageCode: languageCode,
           prompt: prompt,
           brandKind: brandKind,

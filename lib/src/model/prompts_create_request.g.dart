@@ -15,6 +15,10 @@ class _$PromptsCreateRequest extends PromptsCreateRequest {
   final String countryCode;
   @override
   final String languageCode;
+  @override
+  final BuiltList<int>? locationIds;
+  @override
+  final bool? includeCountry;
 
   factory _$PromptsCreateRequest(
           [void Function(PromptsCreateRequestBuilder)? updates]) =>
@@ -24,7 +28,9 @@ class _$PromptsCreateRequest extends PromptsCreateRequest {
       {required this.projectId,
       required this.prompts,
       required this.countryCode,
-      required this.languageCode})
+      required this.languageCode,
+      this.locationIds,
+      this.includeCountry})
       : super._();
   @override
   PromptsCreateRequest rebuild(
@@ -42,7 +48,9 @@ class _$PromptsCreateRequest extends PromptsCreateRequest {
         projectId == other.projectId &&
         prompts == other.prompts &&
         countryCode == other.countryCode &&
-        languageCode == other.languageCode;
+        languageCode == other.languageCode &&
+        locationIds == other.locationIds &&
+        includeCountry == other.includeCountry;
   }
 
   @override
@@ -52,6 +60,8 @@ class _$PromptsCreateRequest extends PromptsCreateRequest {
     _$hash = $jc(_$hash, prompts.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
+    _$hash = $jc(_$hash, locationIds.hashCode);
+    _$hash = $jc(_$hash, includeCountry.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -62,7 +72,9 @@ class _$PromptsCreateRequest extends PromptsCreateRequest {
           ..add('projectId', projectId)
           ..add('prompts', prompts)
           ..add('countryCode', countryCode)
-          ..add('languageCode', languageCode))
+          ..add('languageCode', languageCode)
+          ..add('locationIds', locationIds)
+          ..add('includeCountry', includeCountry))
         .toString();
   }
 }
@@ -87,6 +99,17 @@ class PromptsCreateRequestBuilder
   String? get languageCode => _$this._languageCode;
   set languageCode(String? languageCode) => _$this._languageCode = languageCode;
 
+  ListBuilder<int>? _locationIds;
+  ListBuilder<int> get locationIds =>
+      _$this._locationIds ??= ListBuilder<int>();
+  set locationIds(ListBuilder<int>? locationIds) =>
+      _$this._locationIds = locationIds;
+
+  bool? _includeCountry;
+  bool? get includeCountry => _$this._includeCountry;
+  set includeCountry(bool? includeCountry) =>
+      _$this._includeCountry = includeCountry;
+
   PromptsCreateRequestBuilder() {
     PromptsCreateRequest._defaults(this);
   }
@@ -98,6 +121,8 @@ class PromptsCreateRequestBuilder
       _prompts = $v.prompts.toBuilder();
       _countryCode = $v.countryCode;
       _languageCode = $v.languageCode;
+      _locationIds = $v.locationIds?.toBuilder();
+      _includeCountry = $v.includeCountry;
       _$v = null;
     }
     return this;
@@ -128,12 +153,17 @@ class PromptsCreateRequestBuilder
                 countryCode, r'PromptsCreateRequest', 'countryCode'),
             languageCode: BuiltValueNullFieldError.checkNotNull(
                 languageCode, r'PromptsCreateRequest', 'languageCode'),
+            locationIds: _locationIds?.build(),
+            includeCountry: includeCountry,
           );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'prompts';
         prompts.build();
+
+        _$failedField = 'locationIds';
+        _locationIds?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'PromptsCreateRequest', _$failedField, e.toString());

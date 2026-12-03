@@ -9,6 +9,8 @@ part of 'fact_check_findings_response_filters.dart';
 class _$FactCheckFindingsResponseFilters
     extends FactCheckFindingsResponseFilters {
   @override
+  final int? factSheetId;
+  @override
   final String? status;
   @override
   final String? model;
@@ -19,7 +21,8 @@ class _$FactCheckFindingsResponseFilters
           [void Function(FactCheckFindingsResponseFiltersBuilder)? updates]) =>
       (FactCheckFindingsResponseFiltersBuilder()..update(updates))._build();
 
-  _$FactCheckFindingsResponseFilters._({this.status, this.model, this.fixed})
+  _$FactCheckFindingsResponseFilters._(
+      {this.factSheetId, this.status, this.model, this.fixed})
       : super._();
   @override
   FactCheckFindingsResponseFilters rebuild(
@@ -34,6 +37,7 @@ class _$FactCheckFindingsResponseFilters
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is FactCheckFindingsResponseFilters &&
+        factSheetId == other.factSheetId &&
         status == other.status &&
         model == other.model &&
         fixed == other.fixed;
@@ -42,6 +46,7 @@ class _$FactCheckFindingsResponseFilters
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, factSheetId.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jc(_$hash, model.hashCode);
     _$hash = $jc(_$hash, fixed.hashCode);
@@ -52,6 +57,7 @@ class _$FactCheckFindingsResponseFilters
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'FactCheckFindingsResponseFilters')
+          ..add('factSheetId', factSheetId)
           ..add('status', status)
           ..add('model', model)
           ..add('fixed', fixed))
@@ -64,6 +70,10 @@ class FactCheckFindingsResponseFiltersBuilder
         Builder<FactCheckFindingsResponseFilters,
             FactCheckFindingsResponseFiltersBuilder> {
   _$FactCheckFindingsResponseFilters? _$v;
+
+  int? _factSheetId;
+  int? get factSheetId => _$this._factSheetId;
+  set factSheetId(int? factSheetId) => _$this._factSheetId = factSheetId;
 
   String? _status;
   String? get status => _$this._status;
@@ -84,6 +94,7 @@ class FactCheckFindingsResponseFiltersBuilder
   FactCheckFindingsResponseFiltersBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _factSheetId = $v.factSheetId;
       _status = $v.status;
       _model = $v.model;
       _fixed = $v.fixed;
@@ -108,6 +119,7 @@ class FactCheckFindingsResponseFiltersBuilder
   _$FactCheckFindingsResponseFilters _build() {
     final _$result = _$v ??
         _$FactCheckFindingsResponseFilters._(
+          factSheetId: factSheetId,
           status: status,
           model: model,
           fixed: fixed,

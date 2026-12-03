@@ -73,6 +73,10 @@ const ApiErrorErrorCodeEnum
 const ApiErrorErrorCodeEnum
     _$apiErrorErrorCodeEnum_ERR_BING_WEBMASTER_NOT_CONNECTED =
     const ApiErrorErrorCodeEnum._('ERR_BING_WEBMASTER_NOT_CONNECTED');
+const ApiErrorErrorCodeEnum _$apiErrorErrorCodeEnum_ERR_LOCATION_IN_USE =
+    const ApiErrorErrorCodeEnum._('ERR_LOCATION_IN_USE');
+const ApiErrorErrorCodeEnum _$apiErrorErrorCodeEnum_ERR_LOCATION_AMBIGUOUS =
+    const ApiErrorErrorCodeEnum._('ERR_LOCATION_AMBIGUOUS');
 const ApiErrorErrorCodeEnum _$apiErrorErrorCodeEnum_ERR_INVALID_PARAM =
     const ApiErrorErrorCodeEnum._('ERR_INVALID_PARAM');
 const ApiErrorErrorCodeEnum _$apiErrorErrorCodeEnum_ERR_INVALID_RANGE =
@@ -144,6 +148,10 @@ ApiErrorErrorCodeEnum _$apiErrorErrorCodeEnumValueOf(String name) {
       return _$apiErrorErrorCodeEnum_ERR_AGENT_TRAFFIC_NOT_CONNECTED;
     case 'ERR_BING_WEBMASTER_NOT_CONNECTED':
       return _$apiErrorErrorCodeEnum_ERR_BING_WEBMASTER_NOT_CONNECTED;
+    case 'ERR_LOCATION_IN_USE':
+      return _$apiErrorErrorCodeEnum_ERR_LOCATION_IN_USE;
+    case 'ERR_LOCATION_AMBIGUOUS':
+      return _$apiErrorErrorCodeEnum_ERR_LOCATION_AMBIGUOUS;
     case 'ERR_INVALID_PARAM':
       return _$apiErrorErrorCodeEnum_ERR_INVALID_PARAM;
     case 'ERR_INVALID_RANGE':
@@ -191,6 +199,8 @@ final BuiltSet<ApiErrorErrorCodeEnum> _$apiErrorErrorCodeEnumValues =
   _$apiErrorErrorCodeEnum_ERR_WEB_ANALYTICS_UPSTREAM,
   _$apiErrorErrorCodeEnum_ERR_AGENT_TRAFFIC_NOT_CONNECTED,
   _$apiErrorErrorCodeEnum_ERR_BING_WEBMASTER_NOT_CONNECTED,
+  _$apiErrorErrorCodeEnum_ERR_LOCATION_IN_USE,
+  _$apiErrorErrorCodeEnum_ERR_LOCATION_AMBIGUOUS,
   _$apiErrorErrorCodeEnum_ERR_INVALID_PARAM,
   _$apiErrorErrorCodeEnum_ERR_INVALID_RANGE,
   _$apiErrorErrorCodeEnum_ERR_LIMIT_REACHED,
@@ -233,6 +243,8 @@ class _$ApiErrorErrorCodeEnumSerializer
     'ERR_WEB_ANALYTICS_UPSTREAM': 'ERR_WEB_ANALYTICS_UPSTREAM',
     'ERR_AGENT_TRAFFIC_NOT_CONNECTED': 'ERR_AGENT_TRAFFIC_NOT_CONNECTED',
     'ERR_BING_WEBMASTER_NOT_CONNECTED': 'ERR_BING_WEBMASTER_NOT_CONNECTED',
+    'ERR_LOCATION_IN_USE': 'ERR_LOCATION_IN_USE',
+    'ERR_LOCATION_AMBIGUOUS': 'ERR_LOCATION_AMBIGUOUS',
     'ERR_INVALID_PARAM': 'ERR_INVALID_PARAM',
     'ERR_INVALID_RANGE': 'ERR_INVALID_RANGE',
     'ERR_LIMIT_REACHED': 'ERR_LIMIT_REACHED',
@@ -269,6 +281,8 @@ class _$ApiErrorErrorCodeEnumSerializer
     'ERR_WEB_ANALYTICS_UPSTREAM': 'ERR_WEB_ANALYTICS_UPSTREAM',
     'ERR_AGENT_TRAFFIC_NOT_CONNECTED': 'ERR_AGENT_TRAFFIC_NOT_CONNECTED',
     'ERR_BING_WEBMASTER_NOT_CONNECTED': 'ERR_BING_WEBMASTER_NOT_CONNECTED',
+    'ERR_LOCATION_IN_USE': 'ERR_LOCATION_IN_USE',
+    'ERR_LOCATION_AMBIGUOUS': 'ERR_LOCATION_AMBIGUOUS',
     'ERR_INVALID_PARAM': 'ERR_INVALID_PARAM',
     'ERR_INVALID_RANGE': 'ERR_INVALID_RANGE',
     'ERR_LIMIT_REACHED': 'ERR_LIMIT_REACHED',

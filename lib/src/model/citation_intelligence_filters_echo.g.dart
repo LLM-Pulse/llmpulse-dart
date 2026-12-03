@@ -23,6 +23,8 @@ class _$CitationIntelligenceFiltersEcho
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final String? from;
@@ -51,6 +53,7 @@ class _$CitationIntelligenceFiltersEcho
       this.prompt,
       this.brandKind,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.from,
       this.to,
@@ -80,6 +83,7 @@ class _$CitationIntelligenceFiltersEcho
         prompt == other.prompt &&
         brandKind == other.brandKind &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         from == other.from &&
         to == other.to &&
@@ -100,6 +104,7 @@ class _$CitationIntelligenceFiltersEcho
     _$hash = $jc(_$hash, prompt.hashCode);
     _$hash = $jc(_$hash, brandKind.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, from.hashCode);
     _$hash = $jc(_$hash, to.hashCode);
@@ -122,6 +127,7 @@ class _$CitationIntelligenceFiltersEcho
           ..add('prompt', prompt)
           ..add('brandKind', brandKind)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('from', from)
           ..add('to', to)
@@ -170,6 +176,10 @@ class CitationIntelligenceFiltersEchoBuilder
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
 
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
+
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
   set languageCode(String? languageCode) => _$this._languageCode = languageCode;
@@ -216,6 +226,7 @@ class CitationIntelligenceFiltersEchoBuilder
       _prompt = $v.prompt;
       _brandKind = $v.brandKind;
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _from = $v.from;
       _to = $v.to;
@@ -254,6 +265,7 @@ class CitationIntelligenceFiltersEchoBuilder
             prompt: prompt,
             brandKind: brandKind,
             countryCode: countryCode,
+            locationId: locationId,
             languageCode: languageCode,
             from: from,
             to: to,

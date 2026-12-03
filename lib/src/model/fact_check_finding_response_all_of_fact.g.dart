@@ -213,6 +213,8 @@ class _$FactCheckFindingResponseAllOfFact
   @override
   final String status;
   @override
+  final String? period;
+  @override
   final FactCheckFindingResponseAllOfFactOriginEnum origin;
   @override
   final bool team;
@@ -234,6 +236,7 @@ class _$FactCheckFindingResponseAllOfFact
       required this.statement,
       required this.topic,
       required this.status,
+      this.period,
       required this.origin,
       required this.team,
       this.sourceUrl,
@@ -258,6 +261,7 @@ class _$FactCheckFindingResponseAllOfFact
         statement == other.statement &&
         topic == other.topic &&
         status == other.status &&
+        period == other.period &&
         origin == other.origin &&
         team == other.team &&
         sourceUrl == other.sourceUrl &&
@@ -273,6 +277,7 @@ class _$FactCheckFindingResponseAllOfFact
     _$hash = $jc(_$hash, statement.hashCode);
     _$hash = $jc(_$hash, topic.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, period.hashCode);
     _$hash = $jc(_$hash, origin.hashCode);
     _$hash = $jc(_$hash, team.hashCode);
     _$hash = $jc(_$hash, sourceUrl.hashCode);
@@ -290,6 +295,7 @@ class _$FactCheckFindingResponseAllOfFact
           ..add('statement', statement)
           ..add('topic', topic)
           ..add('status', status)
+          ..add('period', period)
           ..add('origin', origin)
           ..add('team', team)
           ..add('sourceUrl', sourceUrl)
@@ -322,6 +328,10 @@ class FactCheckFindingResponseAllOfFactBuilder
   String? _status;
   String? get status => _$this._status;
   set status(String? status) => _$this._status = status;
+
+  String? _period;
+  String? get period => _$this._period;
+  set period(String? period) => _$this._period = period;
 
   FactCheckFindingResponseAllOfFactOriginEnum? _origin;
   FactCheckFindingResponseAllOfFactOriginEnum? get origin => _$this._origin;
@@ -360,6 +370,7 @@ class FactCheckFindingResponseAllOfFactBuilder
       _statement = $v.statement;
       _topic = $v.topic;
       _status = $v.status;
+      _period = $v.period;
       _origin = $v.origin;
       _team = $v.team;
       _sourceUrl = $v.sourceUrl;
@@ -396,6 +407,7 @@ class FactCheckFindingResponseAllOfFactBuilder
               topic, r'FactCheckFindingResponseAllOfFact', 'topic'),
           status: BuiltValueNullFieldError.checkNotNull(
               status, r'FactCheckFindingResponseAllOfFact', 'status'),
+          period: period,
           origin: BuiltValueNullFieldError.checkNotNull(
               origin, r'FactCheckFindingResponseAllOfFact', 'origin'),
           team: BuiltValueNullFieldError.checkNotNull(

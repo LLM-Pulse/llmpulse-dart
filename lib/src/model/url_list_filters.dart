@@ -14,6 +14,7 @@ part 'url_list_filters.g.dart';
 /// * [model] 
 /// * [collectionId] 
 /// * [countryCode] 
+/// * [locationId] 
 /// * [languageCode] 
 /// * [prompt] 
 /// * [brandKind] 
@@ -29,6 +30,9 @@ abstract class UrlListFilters implements Built<UrlListFilters, UrlListFiltersBui
 
   @BuiltValueField(wireName: r'country_code')
   String? get countryCode;
+
+  @BuiltValueField(wireName: r'location_id')
+  String? get locationId;
 
   @BuiltValueField(wireName: r'language_code')
   String? get languageCode;
@@ -86,6 +90,13 @@ class _$UrlListFiltersSerializer implements PrimitiveSerializer<UrlListFilters> 
       yield r'country_code';
       yield serializers.serialize(
         object.countryCode,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
         specifiedType: const FullType(String),
       );
     }
@@ -170,6 +181,14 @@ class _$UrlListFiltersSerializer implements PrimitiveSerializer<UrlListFilters> 
           ) as String?;
           if (valueDes == null) continue;
           result.countryCode = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
           break;
         case r'language_code':
           final valueDes = serializers.deserialize(

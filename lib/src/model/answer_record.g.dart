@@ -236,6 +236,12 @@ class _$AnswerRecord extends AnswerRecord {
   @override
   final String promptText;
   @override
+  final int? locationId;
+  @override
+  final String? locationLabel;
+  @override
+  final String? locationKind;
+  @override
   final AnswerRecordModelEnum model;
   @override
   final DateTime? executedAt;
@@ -267,6 +273,9 @@ class _$AnswerRecord extends AnswerRecord {
       {required this.id,
       required this.promptId,
       required this.promptText,
+      this.locationId,
+      this.locationLabel,
+      this.locationKind,
       required this.model,
       this.executedAt,
       this.durationMs,
@@ -294,6 +303,9 @@ class _$AnswerRecord extends AnswerRecord {
         id == other.id &&
         promptId == other.promptId &&
         promptText == other.promptText &&
+        locationId == other.locationId &&
+        locationLabel == other.locationLabel &&
+        locationKind == other.locationKind &&
         model == other.model &&
         executedAt == other.executedAt &&
         durationMs == other.durationMs &&
@@ -314,6 +326,9 @@ class _$AnswerRecord extends AnswerRecord {
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, promptId.hashCode);
     _$hash = $jc(_$hash, promptText.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
+    _$hash = $jc(_$hash, locationLabel.hashCode);
+    _$hash = $jc(_$hash, locationKind.hashCode);
     _$hash = $jc(_$hash, model.hashCode);
     _$hash = $jc(_$hash, executedAt.hashCode);
     _$hash = $jc(_$hash, durationMs.hashCode);
@@ -336,6 +351,9 @@ class _$AnswerRecord extends AnswerRecord {
           ..add('id', id)
           ..add('promptId', promptId)
           ..add('promptText', promptText)
+          ..add('locationId', locationId)
+          ..add('locationLabel', locationLabel)
+          ..add('locationKind', locationKind)
           ..add('model', model)
           ..add('executedAt', executedAt)
           ..add('durationMs', durationMs)
@@ -367,6 +385,19 @@ class AnswerRecordBuilder
   String? _promptText;
   String? get promptText => _$this._promptText;
   set promptText(String? promptText) => _$this._promptText = promptText;
+
+  int? _locationId;
+  int? get locationId => _$this._locationId;
+  set locationId(int? locationId) => _$this._locationId = locationId;
+
+  String? _locationLabel;
+  String? get locationLabel => _$this._locationLabel;
+  set locationLabel(String? locationLabel) =>
+      _$this._locationLabel = locationLabel;
+
+  String? _locationKind;
+  String? get locationKind => _$this._locationKind;
+  set locationKind(String? locationKind) => _$this._locationKind = locationKind;
 
   AnswerRecordModelEnum? _model;
   AnswerRecordModelEnum? get model => _$this._model;
@@ -430,6 +461,9 @@ class AnswerRecordBuilder
       _id = $v.id;
       _promptId = $v.promptId;
       _promptText = $v.promptText;
+      _locationId = $v.locationId;
+      _locationLabel = $v.locationLabel;
+      _locationKind = $v.locationKind;
       _model = $v.model;
       _executedAt = $v.executedAt;
       _durationMs = $v.durationMs;
@@ -468,6 +502,9 @@ class AnswerRecordBuilder
               promptId, r'AnswerRecord', 'promptId'),
           promptText: BuiltValueNullFieldError.checkNotNull(
               promptText, r'AnswerRecord', 'promptText'),
+          locationId: locationId,
+          locationLabel: locationLabel,
+          locationKind: locationKind,
           model: BuiltValueNullFieldError.checkNotNull(
               model, r'AnswerRecord', 'model'),
           executedAt: executedAt,

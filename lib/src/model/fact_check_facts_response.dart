@@ -6,6 +6,7 @@
 import 'package:llmpulse/src/model/fact_check_fact.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:llmpulse/src/model/fact_check_facts_response_filters.dart';
+import 'package:llmpulse/src/model/fact_check_sheet_ref.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -16,9 +17,10 @@ part 'fact_check_facts_response.g.dart';
 /// Properties:
 /// * [projectId] 
 /// * [enabled] - Fact Check is on for the project. When false data is empty.
+/// * [factSheet] 
 /// * [filters] 
 /// * [maxFacts] - The most facts that can be active at once
-/// * [factsStatus] - idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off
+/// * [factsStatus] - idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet
 /// * [factsRefreshedAt] 
 /// * [total] 
 /// * [data] 
@@ -32,6 +34,9 @@ abstract class FactCheckFactsResponse implements Built<FactCheckFactsResponse, F
   @BuiltValueField(wireName: r'enabled')
   bool get enabled;
 
+  @BuiltValueField(wireName: r'fact_sheet')
+  FactCheckSheetRef? get factSheet;
+
   @BuiltValueField(wireName: r'filters')
   FactCheckFactsResponseFilters? get filters;
 
@@ -39,7 +44,7 @@ abstract class FactCheckFactsResponse implements Built<FactCheckFactsResponse, F
   @BuiltValueField(wireName: r'max_facts')
   int? get maxFacts;
 
-  /// idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off
+  /// idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet
   @BuiltValueField(wireName: r'facts_status')
   String? get factsStatus;
 
@@ -88,6 +93,13 @@ class _$FactCheckFactsResponseSerializer implements PrimitiveSerializer<FactChec
       object.enabled,
       specifiedType: const FullType(bool),
     );
+    if (object.factSheet != null) {
+      yield r'fact_sheet';
+      yield serializers.serialize(
+        object.factSheet,
+        specifiedType: const FullType.nullable(FactCheckSheetRef),
+      );
+    }
     if (object.filters != null) {
       yield r'filters';
       yield serializers.serialize(
@@ -169,6 +181,14 @@ class _$FactCheckFactsResponseSerializer implements PrimitiveSerializer<FactChec
             specifiedType: const FullType(bool),
           ) as bool;
           result.enabled = valueDes;
+          break;
+        case r'fact_sheet':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(FactCheckSheetRef),
+          ) as FactCheckSheetRef?;
+          if (valueDes == null) continue;
+          result.factSheet.replace(valueDes);
           break;
         case r'filters':
           final valueDes = serializers.deserialize(

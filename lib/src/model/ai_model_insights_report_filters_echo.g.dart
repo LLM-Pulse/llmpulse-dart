@@ -229,6 +229,8 @@ class _$AiModelInsightsReportFiltersEcho
   @override
   final String? countryCode;
   @override
+  final String? locationId;
+  @override
   final String? languageCode;
   @override
   final String? collectionId;
@@ -254,6 +256,7 @@ class _$AiModelInsightsReportFiltersEcho
       required this.to,
       required this.granularity,
       this.countryCode,
+      this.locationId,
       this.languageCode,
       this.collectionId,
       this.promptType,
@@ -280,6 +283,7 @@ class _$AiModelInsightsReportFiltersEcho
         to == other.to &&
         granularity == other.granularity &&
         countryCode == other.countryCode &&
+        locationId == other.locationId &&
         languageCode == other.languageCode &&
         collectionId == other.collectionId &&
         promptType == other.promptType &&
@@ -297,6 +301,7 @@ class _$AiModelInsightsReportFiltersEcho
     _$hash = $jc(_$hash, to.hashCode);
     _$hash = $jc(_$hash, granularity.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
     _$hash = $jc(_$hash, collectionId.hashCode);
     _$hash = $jc(_$hash, promptType.hashCode);
@@ -316,6 +321,7 @@ class _$AiModelInsightsReportFiltersEcho
           ..add('to', to)
           ..add('granularity', granularity)
           ..add('countryCode', countryCode)
+          ..add('locationId', locationId)
           ..add('languageCode', languageCode)
           ..add('collectionId', collectionId)
           ..add('promptType', promptType)
@@ -352,6 +358,10 @@ class AiModelInsightsReportFiltersEchoBuilder
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
   set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _locationId;
+  String? get locationId => _$this._locationId;
+  set locationId(String? locationId) => _$this._locationId = locationId;
 
   String? _languageCode;
   String? get languageCode => _$this._languageCode;
@@ -399,6 +409,7 @@ class AiModelInsightsReportFiltersEchoBuilder
       _to = $v.to;
       _granularity = $v.granularity;
       _countryCode = $v.countryCode;
+      _locationId = $v.locationId;
       _languageCode = $v.languageCode;
       _collectionId = $v.collectionId;
       _promptType = $v.promptType;
@@ -437,6 +448,7 @@ class AiModelInsightsReportFiltersEchoBuilder
             granularity: BuiltValueNullFieldError.checkNotNull(granularity,
                 r'AiModelInsightsReportFiltersEcho', 'granularity'),
             countryCode: countryCode,
+            locationId: locationId,
             languageCode: languageCode,
             collectionId: collectionId,
             promptType: promptType,

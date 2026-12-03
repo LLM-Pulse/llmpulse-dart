@@ -15,6 +15,7 @@ part 'prompts_import_request_rows_inner.g.dart';
 /// * [prompt] - The prompt text, up to 2,000 bytes of UTF-8 text (about 2,000 characters in English, fewer with accented letters or non-Latin scripts). A longer new prompt skips the row, which comes back in row_errors; a row matching a prompt the project already tracks counts as a duplicate
 /// * [countryCode] - ISO 3166-1 alpha-2 code or country name (default the project country)
 /// * [languageCode] - ISO language code or language name (default the project language)
+/// * [locationId] - Optional saved tracking location ID in this project (must match the row's country_code). Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
 /// * [tags] - Tag names for this prompt, created when missing
 @BuiltValue()
 abstract class PromptsImportRequestRowsInner implements Built<PromptsImportRequestRowsInner, PromptsImportRequestRowsInnerBuilder> {
@@ -29,6 +30,10 @@ abstract class PromptsImportRequestRowsInner implements Built<PromptsImportReque
   /// ISO language code or language name (default the project language)
   @BuiltValueField(wireName: r'language_code')
   String? get languageCode;
+
+  /// Optional saved tracking location ID in this project (must match the row's country_code). Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+  @BuiltValueField(wireName: r'location_id')
+  int? get locationId;
 
   /// Tag names for this prompt, created when missing
   @BuiltValueField(wireName: r'tags')
@@ -74,6 +79,13 @@ class _$PromptsImportRequestRowsInnerSerializer implements PrimitiveSerializer<P
       yield serializers.serialize(
         object.languageCode,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
+        specifiedType: const FullType(int),
       );
     }
     if (object.tags != null) {
@@ -128,6 +140,14 @@ class _$PromptsImportRequestRowsInnerSerializer implements PrimitiveSerializer<P
           ) as String?;
           if (valueDes == null) continue;
           result.languageCode = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
           break;
         case r'tags':
           final valueDes = serializers.deserialize(

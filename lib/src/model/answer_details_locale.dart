@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:llmpulse/src/model/tracking_location.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,6 +14,7 @@ part 'answer_details_locale.g.dart';
 /// Properties:
 /// * [countryCode] 
 /// * [languageCode] 
+/// * [location] 
 @BuiltValue()
 abstract class AnswerDetailsLocale implements Built<AnswerDetailsLocale, AnswerDetailsLocaleBuilder> {
   @BuiltValueField(wireName: r'country_code')
@@ -20,6 +22,9 @@ abstract class AnswerDetailsLocale implements Built<AnswerDetailsLocale, AnswerD
 
   @BuiltValueField(wireName: r'language_code')
   String? get languageCode;
+
+  @BuiltValueField(wireName: r'location')
+  TrackingLocation? get location;
 
   AnswerDetailsLocale._();
 
@@ -56,6 +61,13 @@ class _$AnswerDetailsLocaleSerializer implements PrimitiveSerializer<AnswerDetai
       yield serializers.serialize(
         object.languageCode,
         specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.location != null) {
+      yield r'location';
+      yield serializers.serialize(
+        object.location,
+        specifiedType: const FullType.nullable(TrackingLocation),
       );
     }
   }
@@ -96,6 +108,14 @@ class _$AnswerDetailsLocaleSerializer implements PrimitiveSerializer<AnswerDetai
           ) as String?;
           if (valueDes == null) continue;
           result.languageCode = valueDes;
+          break;
+        case r'location':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TrackingLocation),
+          ) as TrackingLocation?;
+          if (valueDes == null) continue;
+          result.location = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -14,6 +14,8 @@ class _$PromptsImportRequestRowsInner extends PromptsImportRequestRowsInner {
   @override
   final String? languageCode;
   @override
+  final int? locationId;
+  @override
   final BuiltList<String>? tags;
 
   factory _$PromptsImportRequestRowsInner(
@@ -21,7 +23,11 @@ class _$PromptsImportRequestRowsInner extends PromptsImportRequestRowsInner {
       (PromptsImportRequestRowsInnerBuilder()..update(updates))._build();
 
   _$PromptsImportRequestRowsInner._(
-      {required this.prompt, this.countryCode, this.languageCode, this.tags})
+      {required this.prompt,
+      this.countryCode,
+      this.languageCode,
+      this.locationId,
+      this.tags})
       : super._();
   @override
   PromptsImportRequestRowsInner rebuild(
@@ -39,6 +45,7 @@ class _$PromptsImportRequestRowsInner extends PromptsImportRequestRowsInner {
         prompt == other.prompt &&
         countryCode == other.countryCode &&
         languageCode == other.languageCode &&
+        locationId == other.locationId &&
         tags == other.tags;
   }
 
@@ -48,6 +55,7 @@ class _$PromptsImportRequestRowsInner extends PromptsImportRequestRowsInner {
     _$hash = $jc(_$hash, prompt.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
     _$hash = $jc(_$hash, languageCode.hashCode);
+    _$hash = $jc(_$hash, locationId.hashCode);
     _$hash = $jc(_$hash, tags.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -59,6 +67,7 @@ class _$PromptsImportRequestRowsInner extends PromptsImportRequestRowsInner {
           ..add('prompt', prompt)
           ..add('countryCode', countryCode)
           ..add('languageCode', languageCode)
+          ..add('locationId', locationId)
           ..add('tags', tags))
         .toString();
   }
@@ -82,6 +91,10 @@ class PromptsImportRequestRowsInnerBuilder
   String? get languageCode => _$this._languageCode;
   set languageCode(String? languageCode) => _$this._languageCode = languageCode;
 
+  int? _locationId;
+  int? get locationId => _$this._locationId;
+  set locationId(int? locationId) => _$this._locationId = locationId;
+
   ListBuilder<String>? _tags;
   ListBuilder<String> get tags => _$this._tags ??= ListBuilder<String>();
   set tags(ListBuilder<String>? tags) => _$this._tags = tags;
@@ -96,6 +109,7 @@ class PromptsImportRequestRowsInnerBuilder
       _prompt = $v.prompt;
       _countryCode = $v.countryCode;
       _languageCode = $v.languageCode;
+      _locationId = $v.locationId;
       _tags = $v.tags?.toBuilder();
       _$v = null;
     }
@@ -124,6 +138,7 @@ class PromptsImportRequestRowsInnerBuilder
                 prompt, r'PromptsImportRequestRowsInner', 'prompt'),
             countryCode: countryCode,
             languageCode: languageCode,
+            locationId: locationId,
             tags: _tags?.build(),
           );
     } catch (_) {

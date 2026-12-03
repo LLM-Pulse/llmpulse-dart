@@ -24,6 +24,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add($SentimentBreakdownEnvelope.serializer)
       ..add($TeamInvitation.serializer)
       ..add($TimeseriesResponse.serializer)
+      ..add($TrackingLocation.serializer)
       ..add($UrlList.serializer)
       ..add(AccountAgentUsage.serializer)
       ..add(AccountCapacity.serializer)
@@ -262,6 +263,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(FactCheckFindingsResponseFilters.serializer)
       ..add(FactCheckFixWindow.serializer)
       ..add(FactCheckSeriesPoint.serializer)
+      ..add(FactCheckSheet.serializer)
+      ..add(FactCheckSheetCollection.serializer)
+      ..add(FactCheckSheetRef.serializer)
+      ..add(FactCheckSheetRefStatusEnum.serializer)
+      ..add(FactCheckSheetStatusEnum.serializer)
+      ..add(FactCheckSheetsResponse.serializer)
       ..add(FactCheckSummaryResponse.serializer)
       ..add(FactCheckSummaryResponseFindings.serializer)
       ..add(FactCheckSummaryResponseFirstCheck.serializer)
@@ -329,6 +336,21 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(LocalBusinessesResponse.serializer)
       ..add(LocalBusinessesTotals.serializer)
       ..add(LocalesResponse.serializer)
+      ..add(LocationCreateRequest.serializer)
+      ..add(LocationCreateRequestKindEnum.serializer)
+      ..add(LocationDeleteResponse.serializer)
+      ..add(LocationLookupResponse.serializer)
+      ..add(LocationMetricsByModel.serializer)
+      ..add(LocationMetricsItem.serializer)
+      ..add(LocationMetricsKpiHighlight.serializer)
+      ..add(LocationMetricsKpis.serializer)
+      ..add(LocationMetricsLeader.serializer)
+      ..add(LocationMetricsLocation.serializer)
+      ..add(LocationMetricsLocationKindEnum.serializer)
+      ..add(LocationMetricsResponse.serializer)
+      ..add(LocationResponse.serializer)
+      ..add(LocationUpdateRequest.serializer)
+      ..add(LocationsListResponse.serializer)
       ..add(MentionRecord.serializer)
       ..add(MentionsResponse.serializer)
       ..add(MetricsFiltersEcho.serializer)
@@ -575,6 +597,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(TimeseriesSeries.serializer)
       ..add(TopSourcesResponse.serializer)
       ..add(TopSourcesResponseDataInner.serializer)
+      ..add(TrackingLocationCandidate.serializer)
+      ..add(TrackingLocationCandidateKindEnum.serializer)
+      ..add(TrackingLocationKindEnum.serializer)
+      ..add(TrackingLocationListItem.serializer)
       ..add(TrustpilotReplies.serializer)
       ..add(UpdateAnnotationRequest.serializer)
       ..add(UpdateCollectionRequest.serializer)
@@ -863,6 +889,9 @@ Serializers _$serializers = (Serializers().toBuilder()
               BuiltList, const [const FullType(FactCheckSeriesPoint)]),
           () => ListBuilder<FactCheckSeriesPoint>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(FactCheckSheet)]),
+          () => ListBuilder<FactCheckSheet>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(GeoAlert)]),
           () => ListBuilder<GeoAlert>())
       ..addBuilderFactory(
@@ -900,6 +929,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(LocalBusiness)]),
           () => ListBuilder<LocalBusiness>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(LocationMetricsItem)]),
+          () => ListBuilder<LocationMetricsItem>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(MentionRecord)]),
           () => ListBuilder<MentionRecord>())
@@ -1306,9 +1339,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType(String)]),
-          () => ListBuilder<String>())
-      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(CmsPublication)]),
           () => ListBuilder<CmsPublication>())
       ..addBuilderFactory(
@@ -1344,6 +1374,13 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(LocationMetricsByModel)]),
+          () => ListBuilder<LocationMetricsByModel>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => ListBuilder<String>())
@@ -1593,6 +1630,12 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(int)]),
           () => ListBuilder<int>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => ListBuilder<int>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(int)]),
           () => ListBuilder<int>())
       ..addBuilderFactory(
@@ -1701,6 +1744,14 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(TopSourcesResponseDataInner)]),
           () => ListBuilder<TopSourcesResponseDataInner>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(TrackingLocationCandidate)]),
+          () => ListBuilder<TrackingLocationCandidate>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(TrackingLocationListItem)]),
+          () => ListBuilder<TrackingLocationListItem>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(UrlListEntry)]),
           () => ListBuilder<UrlListEntry>())

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:llmpulse/src/model/tracking_location.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:llmpulse/src/model/tag_ref.dart';
 import 'package:built_value/built_value.dart';
@@ -20,11 +21,15 @@ part 'prompt_record.g.dart';
 /// * [tags] 
 /// * [countryCode] 
 /// * [languageCode] 
+/// * [location] 
+/// * [locationId] - Saved tracking location ID, or null for country-level prompts
+/// * [locationLabel] - Saved tracking location label, or null for country-level prompts
+/// * [locationKind] - Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
 /// * [promptType] - Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
 /// * [brandKind] - Brand focus: brand, brand_other or non_brand. Null until the prompt is classified
 /// * [lastExecutedAt] - Null until the prompt has run
-/// * [tracked] - Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run)
-/// * [untrackedReason] - Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked
+/// * [tracked] - Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout
+/// * [untrackedReason] - Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked
 /// * [appUrl] - Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project
 @BuiltValue()
 abstract class PromptRecord implements Built<PromptRecord, PromptRecordBuilder> {
@@ -51,6 +56,21 @@ abstract class PromptRecord implements Built<PromptRecord, PromptRecordBuilder> 
   @BuiltValueField(wireName: r'language_code')
   String? get languageCode;
 
+  @BuiltValueField(wireName: r'location')
+  TrackingLocation? get location;
+
+  /// Saved tracking location ID, or null for country-level prompts
+  @BuiltValueField(wireName: r'location_id')
+  int? get locationId;
+
+  /// Saved tracking location label, or null for country-level prompts
+  @BuiltValueField(wireName: r'location_label')
+  String? get locationLabel;
+
+  /// Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
+  @BuiltValueField(wireName: r'location_kind')
+  String? get locationKind;
+
   /// Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
   @BuiltValueField(wireName: r'prompt_type')
   String? get promptType;
@@ -63,11 +83,11 @@ abstract class PromptRecord implements Built<PromptRecord, PromptRecordBuilder> 
   @BuiltValueField(wireName: r'last_executed_at')
   DateTime? get lastExecutedAt;
 
-  /// Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run)
+  /// Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout
   @BuiltValueField(wireName: r'tracked')
   bool get tracked;
 
-  /// Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked
+  /// Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked
   @BuiltValueField(wireName: r'untracked_reason')
   String? get untrackedReason;
 
@@ -133,6 +153,34 @@ class _$PromptRecordSerializer implements PrimitiveSerializer<PromptRecord> {
       object.languageCode,
       specifiedType: const FullType.nullable(String),
     );
+    if (object.location != null) {
+      yield r'location';
+      yield serializers.serialize(
+        object.location,
+        specifiedType: const FullType.nullable(TrackingLocation),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
+    if (object.locationLabel != null) {
+      yield r'location_label';
+      yield serializers.serialize(
+        object.locationLabel,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.locationKind != null) {
+      yield r'location_kind';
+      yield serializers.serialize(
+        object.locationKind,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'prompt_type';
     yield object.promptType == null ? null : serializers.serialize(
       object.promptType,
@@ -237,6 +285,38 @@ class _$PromptRecordSerializer implements PrimitiveSerializer<PromptRecord> {
           ) as String?;
           if (valueDes == null) continue;
           result.languageCode = valueDes;
+          break;
+        case r'location':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TrackingLocation),
+          ) as TrackingLocation?;
+          if (valueDes == null) continue;
+          result.location = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
+          break;
+        case r'location_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationLabel = valueDes;
+          break;
+        case r'location_kind':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.locationKind = valueDes;
           break;
         case r'prompt_type':
           final valueDes = serializers.deserialize(

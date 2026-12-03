@@ -14,6 +14,7 @@ part 'prompts_create_response_data_inner.g.dart';
 /// Properties:
 /// * [id] 
 /// * [rawInput] 
+/// * [locationId] 
 /// * [status] 
 @BuiltValue()
 abstract class PromptsCreateResponseDataInner implements Built<PromptsCreateResponseDataInner, PromptsCreateResponseDataInnerBuilder> {
@@ -22,6 +23,9 @@ abstract class PromptsCreateResponseDataInner implements Built<PromptsCreateResp
 
   @BuiltValueField(wireName: r'raw_input')
   String? get rawInput;
+
+  @BuiltValueField(wireName: r'location_id')
+  int? get locationId;
 
   @BuiltValueField(wireName: r'status')
   PromptsCreateResponseDataInnerStatusEnum? get status;
@@ -62,6 +66,13 @@ class _$PromptsCreateResponseDataInnerSerializer implements PrimitiveSerializer<
       yield serializers.serialize(
         object.rawInput,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.locationId != null) {
+      yield r'location_id';
+      yield serializers.serialize(
+        object.locationId,
+        specifiedType: const FullType.nullable(int),
       );
     }
     if (object.status != null) {
@@ -109,6 +120,14 @@ class _$PromptsCreateResponseDataInnerSerializer implements PrimitiveSerializer<
           ) as String?;
           if (valueDes == null) continue;
           result.rawInput = valueDes;
+          break;
+        case r'location_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.locationId = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(

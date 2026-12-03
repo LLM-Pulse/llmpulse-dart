@@ -17,6 +17,7 @@ part 'fact_check_finding_response_all_of_fact.g.dart';
 /// * [statement] 
 /// * [topic] 
 /// * [status] - active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding's fact may also be superseded or rejected
+/// * [period] - The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website
 /// * [origin] - site or verification: read from the brand's website; customer_choice, customer_edit, manual: set by the brand's team
 /// * [team] - Set by the brand's team rather than read from the site
 /// * [sourceUrl] 
@@ -38,6 +39,10 @@ abstract class FactCheckFindingResponseAllOfFact implements Built<FactCheckFindi
   /// active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding's fact may also be superseded or rejected
   @BuiltValueField(wireName: r'status')
   String get status;
+
+  /// The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website
+  @BuiltValueField(wireName: r'period')
+  String? get period;
 
   /// site or verification: read from the brand's website; customer_choice, customer_edit, manual: set by the brand's team
   @BuiltValueField(wireName: r'origin')
@@ -106,6 +111,13 @@ class _$FactCheckFindingResponseAllOfFactSerializer implements PrimitiveSerializ
       object.status,
       specifiedType: const FullType(String),
     );
+    if (object.period != null) {
+      yield r'period';
+      yield serializers.serialize(
+        object.period,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'origin';
     yield serializers.serialize(
       object.origin,
@@ -194,6 +206,14 @@ class _$FactCheckFindingResponseAllOfFactSerializer implements PrimitiveSerializ
             specifiedType: const FullType(String),
           ) as String;
           result.status = valueDes;
+          break;
+        case r'period':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.period = valueDes;
           break;
         case r'origin':
           final valueDes = serializers.deserialize(

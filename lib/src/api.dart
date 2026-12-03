@@ -23,6 +23,7 @@ import 'package:llmpulse/src/api/fact_check_api.dart';
 import 'package:llmpulse/src/api/geo_audits_api.dart';
 import 'package:llmpulse/src/api/geo_writer_api.dart';
 import 'package:llmpulse/src/api/health_api.dart';
+import 'package:llmpulse/src/api/locations_api.dart';
 import 'package:llmpulse/src/api/mentions_citations_api.dart';
 import 'package:llmpulse/src/api/metrics_api.dart';
 import 'package:llmpulse/src/api/owned_media_communities_api.dart';
@@ -215,6 +216,12 @@ class Llmpulse {
   /// by doing that all interceptors will not be executed
   HealthApi getHealthApi() {
     return HealthApi(dio, serializers);
+  }
+
+  /// Get LocationsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  LocationsApi getLocationsApi() {
+    return LocationsApi(dio, serializers);
   }
 
   /// Get MentionsCitationsApi instance, base route and serializer can be overridden by a given but be careful,

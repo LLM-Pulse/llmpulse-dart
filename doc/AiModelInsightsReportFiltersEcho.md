@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **to** | [**DateTime**](DateTime.md) |  | 
 **granularity** | **String** |  | 
 **countryCode** | **String** | Comma-separated country codes | [optional] 
+**locationId** | **String** | Comma-separated location ids or none | [optional] 
 **languageCode** | **String** | Comma-separated language codes | [optional] 
 **collectionId** | **String** | Comma-separated collection ids | [optional] 
 **promptType** | **String** | Comma-separated prompt types | [optional] 

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:llmpulse/src/model/fact_check_sheet_ref.dart';
 import 'package:llmpulse/src/model/fact_check_summary_response_first_check.dart';
 import 'package:llmpulse/src/model/date.dart';
 import 'package:llmpulse/src/model/fact_check_summary_response_findings.dart';
@@ -18,12 +19,13 @@ part 'fact_check_summary_response.g.dart';
 /// Properties:
 /// * [projectId] 
 /// * [enabled] - Fact Check is on for the project. When false every count is zero.
+/// * [factSheet] 
 /// * [from] 
 /// * [to] 
 /// * [model] - The AI model the counts are narrowed to, or null for all
-/// * [factsStatus] - The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off
+/// * [factsStatus] - The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet
 /// * [factsRefreshedAt] 
-/// * [firstResultsAt] - When the first check finished. Null until then.
+/// * [firstResultsAt] - When the first check against the website finished. Null until then, and for a fact sheet.
 /// * [firstCheck] 
 /// * [answersChecked] - Answers checked in the window
 /// * [answersWithError] - Checked answers holding at least one confirmed error
@@ -45,6 +47,9 @@ abstract class FactCheckSummaryResponse implements Built<FactCheckSummaryRespons
   @BuiltValueField(wireName: r'enabled')
   bool get enabled;
 
+  @BuiltValueField(wireName: r'fact_sheet')
+  FactCheckSheetRef? get factSheet;
+
   @BuiltValueField(wireName: r'from')
   Date get from;
 
@@ -55,14 +60,14 @@ abstract class FactCheckSummaryResponse implements Built<FactCheckSummaryRespons
   @BuiltValueField(wireName: r'model')
   String? get model;
 
-  /// The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off
+  /// The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet
   @BuiltValueField(wireName: r'facts_status')
   String? get factsStatus;
 
   @BuiltValueField(wireName: r'facts_refreshed_at')
   DateTime? get factsRefreshedAt;
 
-  /// When the first check finished. Null until then.
+  /// When the first check against the website finished. Null until then, and for a fact sheet.
   @BuiltValueField(wireName: r'first_results_at')
   DateTime? get firstResultsAt;
 
@@ -144,6 +149,13 @@ class _$FactCheckSummaryResponseSerializer implements PrimitiveSerializer<FactCh
       object.enabled,
       specifiedType: const FullType(bool),
     );
+    if (object.factSheet != null) {
+      yield r'fact_sheet';
+      yield serializers.serialize(
+        object.factSheet,
+        specifiedType: const FullType.nullable(FactCheckSheetRef),
+      );
+    }
     yield r'from';
     yield serializers.serialize(
       object.from,
@@ -294,6 +306,14 @@ class _$FactCheckSummaryResponseSerializer implements PrimitiveSerializer<FactCh
             specifiedType: const FullType(bool),
           ) as bool;
           result.enabled = valueDes;
+          break;
+        case r'fact_sheet':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(FactCheckSheetRef),
+          ) as FactCheckSheetRef?;
+          if (valueDes == null) continue;
+          result.factSheet.replace(valueDes);
           break;
         case r'from':
           final valueDes = serializers.deserialize(

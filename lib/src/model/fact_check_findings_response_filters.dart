@@ -11,11 +11,15 @@ part 'fact_check_findings_response_filters.g.dart';
 /// FactCheckFindingsResponseFilters
 ///
 /// Properties:
+/// * [factSheetId] 
 /// * [status] 
 /// * [model] 
 /// * [fixed] 
 @BuiltValue()
 abstract class FactCheckFindingsResponseFilters implements Built<FactCheckFindingsResponseFilters, FactCheckFindingsResponseFiltersBuilder> {
+  @BuiltValueField(wireName: r'fact_sheet_id')
+  int? get factSheetId;
+
   @BuiltValueField(wireName: r'status')
   String? get status;
 
@@ -48,6 +52,13 @@ class _$FactCheckFindingsResponseFiltersSerializer implements PrimitiveSerialize
     FactCheckFindingsResponseFilters object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.factSheetId != null) {
+      yield r'fact_sheet_id';
+      yield serializers.serialize(
+        object.factSheetId,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
     if (object.status != null) {
       yield r'status';
       yield serializers.serialize(
@@ -92,6 +103,14 @@ class _$FactCheckFindingsResponseFiltersSerializer implements PrimitiveSerialize
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'fact_sheet_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.factSheetId = valueDes;
+          break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,

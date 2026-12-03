@@ -8,6 +8,7 @@ import 'package:llmpulse/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factSheetId** | **int** |  | [optional] 
 **status** | **String** |  | [optional] 
 **model** | **String** |  | [optional] 
 **fixed** | **bool** |  | [optional] 

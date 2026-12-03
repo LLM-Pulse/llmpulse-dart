@@ -11,6 +11,9 @@ Name | Type | Description | Notes
 **id** | **int** |  | 
 **promptId** | **int** |  | 
 **promptText** | **String** |  | 
+**locationId** | **int** | Saved tracking location ID of this answer's prompt, or null for country-level prompts | [optional] 
+**locationLabel** | **String** | Saved tracking location label of this answer's prompt, or null for country-level prompts | [optional] 
+**locationKind** | **String** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **model** | **String** |  | 
 **executedAt** | [**DateTime**](DateTime.md) |  | 
 **durationMs** | **num** | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place | 

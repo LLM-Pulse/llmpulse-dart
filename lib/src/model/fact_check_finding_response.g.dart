@@ -252,6 +252,8 @@ class _$FactCheckFindingResponseStatusEnumSerializer
 
 class _$FactCheckFindingResponse extends FactCheckFindingResponse {
   @override
+  final FactCheckSheetRef? factSheet;
+  @override
   final DateTime? lastSeenAt;
   @override
   final BuiltList<FactCheckFindingResponseAllOfModels> models;
@@ -315,7 +317,8 @@ class _$FactCheckFindingResponse extends FactCheckFindingResponse {
       (FactCheckFindingResponseBuilder()..update(updates))._build();
 
   _$FactCheckFindingResponse._(
-      {this.lastSeenAt,
+      {this.factSheet,
+      this.lastSeenAt,
       required this.models,
       this.fact,
       this.evidenceQuote,
@@ -358,6 +361,7 @@ class _$FactCheckFindingResponse extends FactCheckFindingResponse {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is FactCheckFindingResponse &&
+        factSheet == other.factSheet &&
         lastSeenAt == other.lastSeenAt &&
         models == other.models &&
         fact == other.fact &&
@@ -392,6 +396,7 @@ class _$FactCheckFindingResponse extends FactCheckFindingResponse {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, factSheet.hashCode);
     _$hash = $jc(_$hash, lastSeenAt.hashCode);
     _$hash = $jc(_$hash, models.hashCode);
     _$hash = $jc(_$hash, fact.hashCode);
@@ -428,6 +433,7 @@ class _$FactCheckFindingResponse extends FactCheckFindingResponse {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'FactCheckFindingResponse')
+          ..add('factSheet', factSheet)
           ..add('lastSeenAt', lastSeenAt)
           ..add('models', models)
           ..add('fact', fact)
@@ -466,6 +472,12 @@ class FactCheckFindingResponseBuilder
         Builder<FactCheckFindingResponse, FactCheckFindingResponseBuilder>,
         FactCheckFindingFieldsBuilder {
   _$FactCheckFindingResponse? _$v;
+
+  FactCheckSheetRefBuilder? _factSheet;
+  FactCheckSheetRefBuilder get factSheet =>
+      _$this._factSheet ??= FactCheckSheetRefBuilder();
+  set factSheet(covariant FactCheckSheetRefBuilder? factSheet) =>
+      _$this._factSheet = factSheet;
 
   DateTime? _lastSeenAt;
   DateTime? get lastSeenAt => _$this._lastSeenAt;
@@ -616,6 +628,7 @@ class FactCheckFindingResponseBuilder
   FactCheckFindingResponseBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _factSheet = $v.factSheet?.toBuilder();
       _lastSeenAt = $v.lastSeenAt;
       _models = $v.models.toBuilder();
       _fact = $v.fact?.toBuilder();
@@ -668,6 +681,7 @@ class FactCheckFindingResponseBuilder
     try {
       _$result = _$v ??
           _$FactCheckFindingResponse._(
+            factSheet: _factSheet?.build(),
             lastSeenAt: lastSeenAt,
             models: models.build(),
             fact: _fact?.build(),
@@ -709,6 +723,9 @@ class FactCheckFindingResponseBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'factSheet';
+        _factSheet?.build();
+
         _$failedField = 'models';
         models.build();
         _$failedField = 'fact';
