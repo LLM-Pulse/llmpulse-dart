@@ -19,6 +19,7 @@ import 'package:llmpulse/src/api/bing_webmaster_tools_api.dart';
 import 'package:llmpulse/src/api/collections_tags_api.dart';
 import 'package:llmpulse/src/api/competitors_api.dart';
 import 'package:llmpulse/src/api/custom_reports_api.dart';
+import 'package:llmpulse/src/api/fact_check_api.dart';
 import 'package:llmpulse/src/api/geo_audits_api.dart';
 import 'package:llmpulse/src/api/geo_writer_api.dart';
 import 'package:llmpulse/src/api/health_api.dart';
@@ -190,6 +191,12 @@ class Llmpulse {
   /// by doing that all interceptors will not be executed
   CustomReportsApi getCustomReportsApi() {
     return CustomReportsApi(dio, serializers);
+  }
+
+  /// Get FactCheckApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  FactCheckApi getFactCheckApi() {
+    return FactCheckApi(dio, serializers);
   }
 
   /// Get GEOAuditsApi instance, base route and serializer can be overridden by a given but be careful,

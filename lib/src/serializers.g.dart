@@ -11,6 +11,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add($AiModelInsightsModel.serializer)
       ..add($ApiKeyInfo.serializer)
       ..add($CmsContentSummary.serializer)
+      ..add($FactCheckFindingFields.serializer)
       ..add($GeoAudit.serializer)
       ..add($GeoAuditIssue.serializer)
       ..add($GeoAuditRun.serializer)
@@ -237,6 +238,33 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CustomReportWidgetWidthEnum.serializer)
       ..add(CustomReportsResponse.serializer)
       ..add(DeleteWebhook200Response.serializer)
+      ..add(FactCheckFact.serializer)
+      ..add(FactCheckFactOriginEnum.serializer)
+      ..add(FactCheckFactTopicEnum.serializer)
+      ..add(FactCheckFactsResponse.serializer)
+      ..add(FactCheckFactsResponseFilters.serializer)
+      ..add(FactCheckFindingFieldsSeverityEnum.serializer)
+      ..add(FactCheckFindingFieldsStatusEnum.serializer)
+      ..add(FactCheckFindingFieldsTopicEnum.serializer)
+      ..add(FactCheckFindingResponse.serializer)
+      ..add(FactCheckFindingResponseAllOfExamples.serializer)
+      ..add(FactCheckFindingResponseAllOfFact.serializer)
+      ..add(FactCheckFindingResponseAllOfFactOriginEnum.serializer)
+      ..add(FactCheckFindingResponseAllOfFactTopicEnum.serializer)
+      ..add(FactCheckFindingResponseAllOfFixImpact.serializer)
+      ..add(FactCheckFindingResponseAllOfModels.serializer)
+      ..add(FactCheckFindingResponseAllOfPages.serializer)
+      ..add(FactCheckFindingResponseAllOfPagesActionEnum.serializer)
+      ..add(FactCheckFindingResponseAllOfPagesOwnershipEnum.serializer)
+      ..add(FactCheckFindingResponseAllOfPagesVerdictEnum.serializer)
+      ..add(FactCheckFindingsResponse.serializer)
+      ..add(FactCheckFindingsResponseDataInner.serializer)
+      ..add(FactCheckFindingsResponseFilters.serializer)
+      ..add(FactCheckFixWindow.serializer)
+      ..add(FactCheckSeriesPoint.serializer)
+      ..add(FactCheckSummaryResponse.serializer)
+      ..add(FactCheckSummaryResponseFindings.serializer)
+      ..add(FactCheckSummaryResponseFirstCheck.serializer)
       ..add(FinalizeProjectDraftRequest.serializer)
       ..add(GeoAlert.serializer)
       ..add(GeoAlertEventsInner.serializer)
@@ -807,6 +835,33 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(CustomReportWidgetRef)]),
           () => ListBuilder<CustomReportWidgetRef>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(FactCheckFact)]),
+          () => ListBuilder<FactCheckFact>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(FactCheckFindingResponseAllOfModels)]),
+          () => ListBuilder<FactCheckFindingResponseAllOfModels>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(FactCheckFindingResponseAllOfPages)]),
+          () => ListBuilder<FactCheckFindingResponseAllOfPages>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(FactCheckFindingResponseAllOfExamples)]),
+          () => ListBuilder<FactCheckFindingResponseAllOfExamples>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(FactCheckSeriesPoint)]),
+          () => ListBuilder<FactCheckSeriesPoint>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(FactCheckFindingsResponseDataInner)]),
+          () => ListBuilder<FactCheckFindingsResponseDataInner>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(FactCheckSeriesPoint)]),
+          () => ListBuilder<FactCheckSeriesPoint>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(GeoAlert)]),
           () => ListBuilder<GeoAlert>())

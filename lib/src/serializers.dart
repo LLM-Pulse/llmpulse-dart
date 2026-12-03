@@ -184,6 +184,24 @@ import 'package:llmpulse/src/model/custom_report_widget.dart';
 import 'package:llmpulse/src/model/custom_report_widget_ref.dart';
 import 'package:llmpulse/src/model/custom_reports_response.dart';
 import 'package:llmpulse/src/model/delete_webhook200_response.dart';
+import 'package:llmpulse/src/model/fact_check_fact.dart';
+import 'package:llmpulse/src/model/fact_check_facts_response.dart';
+import 'package:llmpulse/src/model/fact_check_facts_response_filters.dart';
+import 'package:llmpulse/src/model/fact_check_finding_fields.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response_all_of_examples.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response_all_of_fact.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response_all_of_fix_impact.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response_all_of_models.dart';
+import 'package:llmpulse/src/model/fact_check_finding_response_all_of_pages.dart';
+import 'package:llmpulse/src/model/fact_check_findings_response.dart';
+import 'package:llmpulse/src/model/fact_check_findings_response_data_inner.dart';
+import 'package:llmpulse/src/model/fact_check_findings_response_filters.dart';
+import 'package:llmpulse/src/model/fact_check_fix_window.dart';
+import 'package:llmpulse/src/model/fact_check_series_point.dart';
+import 'package:llmpulse/src/model/fact_check_summary_response.dart';
+import 'package:llmpulse/src/model/fact_check_summary_response_findings.dart';
+import 'package:llmpulse/src/model/fact_check_summary_response_first_check.dart';
 import 'package:llmpulse/src/model/finalize_project_draft_request.dart';
 import 'package:llmpulse/src/model/geo_alert.dart';
 import 'package:llmpulse/src/model/geo_alert_events_inner.dart';
@@ -640,6 +658,24 @@ part 'serializers.g.dart';
   CustomReportWidgetRef,
   CustomReportsResponse,
   DeleteWebhook200Response,
+  FactCheckFact,
+  FactCheckFactsResponse,
+  FactCheckFactsResponseFilters,
+  FactCheckFindingFields,$FactCheckFindingFields,
+  FactCheckFindingResponse,
+  FactCheckFindingResponseAllOfExamples,
+  FactCheckFindingResponseAllOfFact,
+  FactCheckFindingResponseAllOfFixImpact,
+  FactCheckFindingResponseAllOfModels,
+  FactCheckFindingResponseAllOfPages,
+  FactCheckFindingsResponse,
+  FactCheckFindingsResponseDataInner,
+  FactCheckFindingsResponseFilters,
+  FactCheckFixWindow,
+  FactCheckSeriesPoint,
+  FactCheckSummaryResponse,
+  FactCheckSummaryResponseFindings,
+  FactCheckSummaryResponseFirstCheck,
   FinalizeProjectDraftRequest,
   GeoAlert,
   GeoAlertEventsInner,
@@ -941,6 +977,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PromptSummaryRow>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckFact)]),
+        () => ListBuilder<FactCheckFact>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AiOrdersResponseSeriesInner)]),
         () => ListBuilder<AiOrdersResponseSeriesInner>(),
       )
@@ -1031,6 +1071,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(SentimentTopicRow)]),
         () => ListBuilder<SentimentTopicRow>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckFindingsResponseDataInner)]),
+        () => ListBuilder<FactCheckFindingsResponseDataInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CompetitorCitationRecord)]),
@@ -1213,12 +1257,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<GeoAuditRun>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckSeriesPoint)]),
+        () => ListBuilder<FactCheckSeriesPoint>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(IntelligenceTaskSummary)]),
         () => ListBuilder<IntelligenceTaskSummary>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckFindingResponseAllOfPages)]),
+        () => ListBuilder<FactCheckFindingResponseAllOfPages>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AiModelPositionDistributionBrandBucketsInner)]),
@@ -1287,6 +1339,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CatalogProduct)]),
         () => ListBuilder<CatalogProduct>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckFindingResponseAllOfExamples)]),
+        () => ListBuilder<FactCheckFindingResponseAllOfExamples>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(SearchConsoleDecayResponseDataInner)]),
@@ -1553,6 +1609,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<CitationGroupRow>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FactCheckFindingResponseAllOfModels)]),
+        () => ListBuilder<FactCheckFindingResponseAllOfModels>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ProjectDraftRecordCompetitorsInner)]),
         () => ListBuilder<ProjectDraftRecordCompetitorsInner>(),
       )
@@ -1564,6 +1624,7 @@ Serializers serializers = (_$serializers.toBuilder()
       ..add(AiModelInsightsModel.serializer)
       ..add(ApiKeyInfo.serializer)
       ..add(CmsContentSummary.serializer)
+      ..add(FactCheckFindingFields.serializer)
       ..add(GeoAudit.serializer)
       ..add(GeoAuditIssue.serializer)
       ..add(GeoAuditRun.serializer)
